@@ -7,6 +7,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         examples: resolve(import.meta.dirname, "examples/index.html"),
+        integration: resolve(import.meta.dirname, "examples/integration.html"),
         motion: resolve(import.meta.dirname, "examples/motion.html"),
         verification: resolve(import.meta.dirname, "examples/verification.html"),
       },

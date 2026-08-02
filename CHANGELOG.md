@@ -19,10 +19,13 @@
 - AccordionとDropdownの任意指定Motionアダプター
 - Animation／Promiseの中断と`opening`／`closing`を管理するVisibility Motionコア
 - Dropdownのopacity／translate Motionアダプター例
+- 実サイト相当の構成で複数UIと破棄／再初期化を確認する統合fixture
+- サイト側イベントの所有範囲とAPI追加判断をまとめた統合ノート
 
 ### Changed
 
 - Form Validationのサマリー復元から`innerHTML`利用を除去
+- API一覧のTabs表記を実装済みの`select`／`selectedIndex`へ修正
 
 ## [0.4.0] - 2026-08-01
 

@@ -140,6 +140,7 @@
 - [x] スライドアップ／ダウンにJavaScriptアダプターが必要か判断する
 - [x] 同期APIを維持したMotionアダプター契約をAccordionとDropdownで検証する
 - [x] AccordionとDropdownのMotionアダプター例を実ブラウザーで検証する
+- [x] 実サイト相当の統合fixtureで状態CSS、外部トリガー、破棄／再初期化を検証する
 - [ ] 実サイトで見つかったAPI上の重複や不足を記録し、互換性方針に沿って整理する
 
 **完了条件:** 状態属性だけで十分な表現と、アニメーションアダプターが必要な表現を切り分け、公開APIを増やす場合の要件を具体的な利用例から説明できる。
@@ -184,4 +185,4 @@
 
 ## 直近の作業
 
-M6のローカル監査と、Windows Firefox／Narrator、iPhone Safariの実機確認は完了。利用できないmacOS、Android、ほかの支援技術は[Release checklist](./docs/RELEASE_CHECKLIST.md)で未検証として管理する。npm公開は保留し、M7として`private: true`の開発版を実際のサイトへ導入しながらコアAPIとCSS連携を詰める。
+M6のローカル監査と、Windows Firefox／Narrator、iPhone Safariの実機確認は完了。利用できないmacOS、Android、ほかの支援技術は[Release checklist](./docs/RELEASE_CHECKLIST.md)で未検証として管理する。npm公開は保留し、M7として統合fixtureで導入パターンを固めた後、`private: true`の開発版を実際のサイトへ導入しながらコアAPIとCSS連携を詰める。

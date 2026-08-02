@@ -24,7 +24,7 @@
 | Component           | Initializer              | 主なAPI                                              |
 | ------------------- | ------------------------ | ---------------------------------------------------- |
 | Accordion           | `initAccordion`          | `open`, `close`, `toggle`, `isOpen`, `destroy`       |
-| Tabs                | `initTabs`               | `activate`, `activeIndex`, `destroy`                 |
+| Tabs                | `initTabs`               | `select`, `selectedIndex`, `destroy`                 |
 | Modal               | `initModal`              | `open`, `close`, `isOpen`, `destroy`                 |
 | Dropdown            | `initDropdown`           | `open`, `close`, `toggle`, `isOpen`, `destroy`       |
 | Drawer              | `initDrawer`             | `open`, `close`, `isOpen`, `destroy`                 |
