@@ -101,6 +101,39 @@ describe("initDropdown", () => {
     expect(instance.isOpen).toBe(false);
   });
 
+  it("keeps a closing panel inert until motion completes", async () => {
+    const root = createDropdown();
+    const panel = root.querySelector("[data-hjb-dropdown-panel]");
+    let finishLeave;
+    const closed = vi.fn();
+    const instance = initialize(root, {
+      motion: {
+        enter() {},
+        leave: () =>
+          new Promise((resolve) => {
+            finishLeave = resolve;
+          }),
+      },
+    });
+    root.addEventListener("hjb:dropdown:close", closed);
+    instance.open();
+
+    expect(instance.close()).toBe(true);
+    expect(instance.isOpen).toBe(false);
+    expect(panel.hidden).toBe(false);
+    expect(panel.hasAttribute("inert")).toBe(true);
+    expect(root.dataset.hjbDropdownState).toBe("closing");
+    expect(closed).not.toHaveBeenCalled();
+
+    finishLeave();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(panel.hidden).toBe(true);
+    expect(root.dataset.hjbDropdownState).toBe("closed");
+    expect(closed).toHaveBeenCalledOnce();
+  });
+
   it("restores markup on destroy and supports reinitialization", () => {
     const root = createDropdown();
     const trigger = root.querySelector("[data-hjb-dropdown-trigger]");

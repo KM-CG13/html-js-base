@@ -30,9 +30,12 @@ const dropdown = initDropdown(document.querySelector('[data-hjb="dropdown"]'));
 | ---------------- | ------ | ------------------------------------ | ---------------------------------------------- |
 | `closeOnEscape`  | `true` | `data-hjb-dropdown-close-on-escape`  | Escキーで閉じるか                              |
 | `closeOnOutside` | `true` | `data-hjb-dropdown-close-on-outside` | 外側のpointer操作で閉じるか                    |
+| `motion`         | `null` | なし                                 | JSのenter／leaveアダプター                     |
 | `restoreFocus`   | `true` | `data-hjb-dropdown-restore-focus`    | API、Esc、閉じる操作後に元のフォーカスへ戻すか |
 
 外側を操作して閉じた場合は、新しく操作した要素からフォーカスを奪わない。
+
+`motion`の契約は[Motion policy](../MOTION.md)を参照する。motion実行中は`data-hjb-dropdown-state`が`opening`または`closing`になる。
 
 ## API
 

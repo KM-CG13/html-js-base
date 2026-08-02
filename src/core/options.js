@@ -38,7 +38,7 @@ export function parseNumber(value) {
  * @param {Element} element
  * @param {Record<string, unknown>} defaults
  * @param {Record<string, unknown>} provided
- * @param {Record<string, { dataKey: string, parse: (value: string) => unknown, validate: (value: unknown) => boolean }>} schema
+ * @param {Record<string, { dataKey?: string, parse?: (value: string) => unknown, validate: (value: unknown) => boolean }>} schema
  * @returns {Record<string, unknown>}
  */
 export function resolveOptions(element, defaults, provided, schema) {
@@ -55,7 +55,7 @@ export function resolveOptions(element, defaults, provided, schema) {
   const resolved = { ...defaults };
 
   for (const [name, definition] of Object.entries(schema)) {
-    const dataValue = element.dataset[definition.dataKey];
+    const dataValue = definition.dataKey ? element.dataset[definition.dataKey] : undefined;
 
     if (dataValue !== undefined) {
       resolved[name] = definition.parse(dataValue);

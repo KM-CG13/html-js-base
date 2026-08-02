@@ -41,6 +41,7 @@
 - オプションの優先順はデフォルト、`data-*`属性、JavaScript引数
 - 未知のJavaScriptオプションは例外
 - 状態変更前の`before-*`イベントはキャンセル可能
+- AccordionとDropdownの`motion`はJavaScript専用で、処理中の完了イベントを視覚処理の終了まで遅延する
 - イベントは`hjb:{component}:{action}`形式でバブリング
 - `destroy()`は複数回呼んでも安全
 - インスタンスの`element`は初期化対象のルート要素

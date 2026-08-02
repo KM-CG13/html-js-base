@@ -43,13 +43,15 @@
 
 状態属性と値は次のとおり。Accordionの状態属性だけはルートではなく各`data-hjb-accordion-item`へ付与する。すべて初期化時に反映し、`destroy()`時に初期HTMLの値へ戻す。
 
-| 属性                                 | 値                   |
-| ------------------------------------ | -------------------- |
-| `data-hjb-accordion-state`           | `open` / `closed`    |
-| `data-hjb-dropdown-state`            | `open` / `closed`    |
-| `data-hjb-password-toggle-state`     | `visible` / `hidden` |
-| `data-hjb-character-counter-state`   | `valid` / `exceeded` |
-| `data-hjb-conditional-display-state` | `shown` / `hidden`   |
+| 属性                                 | 値                                        |
+| ------------------------------------ | ----------------------------------------- |
+| `data-hjb-accordion-state`           | `open` / `opening` / `closing` / `closed` |
+| `data-hjb-dropdown-state`            | `open` / `opening` / `closing` / `closed` |
+| `data-hjb-password-toggle-state`     | `visible` / `hidden`                      |
+| `data-hjb-character-counter-state`   | `valid` / `exceeded`                      |
+| `data-hjb-conditional-display-state` | `shown` / `hidden`                        |
+
+`opening`と`closing`はmotion指定時だけ使用する。JavaScript専用の`motion`オプションはAccordionとDropdownで公開し、data属性は持たない。
 
 イベント名は`hjb:{component}:{action}`。処理前の`before-*`だけをキャンセル可能とし、Form Validationの`before-submit`も同じ扱いとする。
 

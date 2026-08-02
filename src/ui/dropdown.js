@@ -10,6 +10,7 @@ import { restoreFocus } from "../core/focus.js";
 import { createInstanceStore } from "../core/instances.js";
 import { getLayerStack } from "../core/layer-stack.js";
 import { createLifecycle } from "../core/lifecycle.js";
+import { createVisibilityMotion, isMotionAdapter } from "../core/motion.js";
 import { parseBoolean, resolveOptions } from "../core/options.js";
 import { createStateReflector } from "../core/state.js";
 
@@ -22,6 +23,7 @@ const CLOSE_SELECTOR = "[data-hjb-dropdown-close]";
 const DEFAULT_OPTIONS = /* @__PURE__ */ Object.freeze({
   closeOnEscape: true,
   closeOnOutside: true,
+  motion: null,
   restoreFocus: true,
 });
 
@@ -35,6 +37,9 @@ const OPTION_SCHEMA = /* @__PURE__ */ Object.freeze({
     dataKey: "hjbDropdownCloseOnOutside",
     parse: parseBoolean,
     validate: (value) => typeof value === "boolean",
+  },
+  motion: {
+    validate: (value) => value === null || isMotionAdapter(value),
   },
   restoreFocus: {
     dataKey: "hjbDropdownRestoreFocus",
@@ -55,7 +60,7 @@ function ownedElements(root, selector) {
  * Adds dropdown behavior to an existing element.
  *
  * @param {Element} root
- * @param {{ closeOnEscape?: boolean, closeOnOutside?: boolean, restoreFocus?: boolean }} [providedOptions]
+ * @param {{ closeOnEscape?: boolean, closeOnOutside?: boolean, motion?: { enter: Function, leave: Function } | null, restoreFocus?: boolean }} [providedOptions]
  * @returns {{ readonly element: Element, readonly isDestroyed: boolean, readonly isOpen: boolean, readonly options: object, close: () => boolean, destroy: () => void, open: () => boolean, toggle: () => boolean }}
  */
 export function initDropdown(root, providedOptions = {}) {
@@ -96,16 +101,15 @@ export function initDropdown(root, providedOptions = {}) {
 
   const lifecycle = createLifecycle();
   const state = createStateReflector(root, COMPONENT);
+  const visibility = createVisibilityMotion(panel, options.motion, (phase) => state.set(phase));
   const stack = getLayerStack(root.ownerDocument);
   let layerRegistration = null;
   let previousFocus = null;
   let instance;
 
-  function render(open) {
+  function setLogicalState(open) {
     openState = open;
     trigger.setAttribute("aria-expanded", String(open));
-    panel.hidden = !open;
-    state.set(open ? "open" : "closed");
   }
 
   function releaseLayer() {
@@ -137,7 +141,7 @@ export function initDropdown(root, providedOptions = {}) {
       return false;
     }
 
-    render(false);
+    setLogicalState(false);
     releaseLayer();
 
     if (options.restoreFocus && reason !== "outside") {
@@ -145,7 +149,9 @@ export function initDropdown(root, providedOptions = {}) {
     }
 
     previousFocus = null;
-    dispatchComponentEvent(root, COMPONENT, "close", { detail });
+    visibility.hide(detail, () => {
+      dispatchComponentEvent(root, COMPONENT, "close", { detail });
+    });
 
     return true;
   }
@@ -171,9 +177,11 @@ export function initDropdown(root, providedOptions = {}) {
       activeElement instanceof HTMLElement && activeElement !== root.ownerDocument.body
         ? activeElement
         : trigger;
-    render(true);
+    setLogicalState(true);
     registerLayer();
-    dispatchComponentEvent(root, COMPONENT, "open", { detail });
+    visibility.show(detail, () => {
+      dispatchComponentEvent(root, COMPONENT, "open", { detail });
+    });
 
     return true;
   }
@@ -196,6 +204,7 @@ export function initDropdown(root, providedOptions = {}) {
       }
 
       releaseLayer();
+      visibility.destroy();
       lifecycle.destroy();
       restoreAttributes(attributeSnapshots);
       state.restore();
@@ -245,7 +254,8 @@ export function initDropdown(root, providedOptions = {}) {
     { capture: true, signal: lifecycle.signal },
   );
 
-  render(openState);
+  setLogicalState(openState);
+  visibility.set(openState);
 
   if (openState) {
     registerLayer();

@@ -60,4 +60,38 @@ describe("motion example", () => {
     preview.dispatchEvent(new Event("change", { bubbles: true }));
     expect(document.documentElement.dataset.motionPreview).toBe("force");
   });
+
+  it("keeps an accordion panel visible until its height animation finishes", async () => {
+    await import("../../examples/motion.js");
+
+    const firstItem = document.querySelector("[data-hjb-accordion-item]");
+    const panel = firstItem.querySelector("[data-hjb-accordion-panel]");
+    const preview = document.querySelector("#motion-preview");
+    let finishAnimation;
+    const cancel = vi.fn();
+
+    preview.value = "force";
+    preview.dispatchEvent(new Event("change", { bubbles: true }));
+    vi.spyOn(panel, "getBoundingClientRect").mockReturnValue({ height: 120 });
+    panel.animate = vi.fn(() => ({
+      cancel,
+      finished: new Promise((resolve) => {
+        finishAnimation = resolve;
+      }),
+    }));
+
+    firstItem.querySelector("[data-hjb-accordion-trigger]").click();
+
+    expect(firstItem.dataset.hjbAccordionState).toBe("closing");
+    expect(panel.hidden).toBe(false);
+    expect(panel.hasAttribute("inert")).toBe(true);
+
+    finishAnimation();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(firstItem.dataset.hjbAccordionState).toBe("closed");
+    expect(panel.hidden).toBe(true);
+    expect(cancel).toHaveBeenCalledOnce();
+  });
 });

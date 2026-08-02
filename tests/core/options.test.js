@@ -37,4 +37,18 @@ describe("options", () => {
     expect(parseNumber("12.5")).toBe(12.5);
     expect(() => parseNumber("Infinity")).toThrow(TypeError);
   });
+
+  it("supports JavaScript-only options without reading data attributes", () => {
+    const element = document.createElement("div");
+    const value = { enter() {}, leave() {} };
+    const javascriptOnlySchema = {
+      motion: {
+        validate: (option) => option === null || typeof option === "object",
+      },
+    };
+
+    expect(
+      resolveOptions(element, { motion: null }, { motion: value }, javascriptOnlySchema),
+    ).toEqual({ motion: value });
+  });
 });

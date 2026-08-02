@@ -45,9 +45,12 @@ const accordion = initAccordion(root, {
 | 名前          | 型      | 初期値  | data属性                         | 説明                               |
 | ------------- | ------- | ------- | -------------------------------- | ---------------------------------- |
 | `collapsible` | boolean | `true`  | `data-hjb-accordion-collapsible` | 開いている項目をすべて閉じられるか |
+| `motion`      | object  | `null`  | なし                             | JSのenter／leaveアダプター         |
 | `multiple`    | boolean | `false` | `data-hjb-accordion-multiple`    | 複数の項目を同時に開けるか         |
 
 data属性のbooleanは`"true"`または`"false"`で指定する。JavaScriptのオプションはdata属性を上書きする。
+
+`motion`の契約と実寸heightによる例は[Motion policy](../MOTION.md)を参照する。motion実行中は`data-hjb-accordion-state`が`opening`または`closing`になり、安定後に`open`または`closed`となる。
 
 ## メソッド
 

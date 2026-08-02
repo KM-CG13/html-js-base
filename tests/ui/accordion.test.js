@@ -98,6 +98,48 @@ describe("initAccordion", () => {
     expect(instance.options.multiple).toBe(true);
   });
 
+  it("delays hidden and completion events while leave motion is pending", async () => {
+    const root = createAccordion();
+    const panel = root.querySelector("[data-hjb-accordion-panel]");
+    const item = root.querySelector("[data-hjb-accordion-item]");
+    let finishLeave;
+    const closed = vi.fn();
+    const instance = initAccordion(root, {
+      motion: {
+        enter() {},
+        leave: () =>
+          new Promise((resolve) => {
+            finishLeave = resolve;
+          }),
+      },
+    });
+    root.addEventListener("hjb:accordion:close", closed);
+
+    expect(instance.close(0)).toBe(true);
+    expect(instance.isOpen(0)).toBe(false);
+    expect(panel.hidden).toBe(false);
+    expect(panel.hasAttribute("inert")).toBe(true);
+    expect(item.dataset.hjbAccordionState).toBe("closing");
+    expect(closed).not.toHaveBeenCalled();
+
+    finishLeave();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(panel.hidden).toBe(true);
+    expect(panel.hasAttribute("inert")).toBe(false);
+    expect(item.dataset.hjbAccordionState).toBe("closed");
+    expect(closed).toHaveBeenCalledOnce();
+  });
+
+  it("rejects incomplete motion adapters", () => {
+    const root = createAccordion();
+
+    expect(() => initAccordion(root, { motion: { enter() {} } })).toThrow(
+      'Invalid value for option "motion"',
+    );
+  });
+
   it("allows a before event to cancel a change", () => {
     const root = createAccordion();
     const instance = initAccordion(root);

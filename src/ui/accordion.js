@@ -8,6 +8,7 @@ import {
 import { dispatchComponentEvent } from "../core/events.js";
 import { createInstanceStore } from "../core/instances.js";
 import { createLifecycle } from "../core/lifecycle.js";
+import { createVisibilityMotion, isMotionAdapter } from "../core/motion.js";
 import { parseBoolean, resolveOptions } from "../core/options.js";
 import { createStateReflector } from "../core/state.js";
 
@@ -19,6 +20,7 @@ const PANEL_SELECTOR = "[data-hjb-accordion-panel]";
 
 const DEFAULT_OPTIONS = /* @__PURE__ */ Object.freeze({
   collapsible: true,
+  motion: null,
   multiple: false,
 });
 
@@ -27,6 +29,9 @@ const OPTION_SCHEMA = /* @__PURE__ */ Object.freeze({
     dataKey: "hjbAccordionCollapsible",
     parse: parseBoolean,
     validate: (value) => typeof value === "boolean",
+  },
+  motion: {
+    validate: (value) => value === null || isMotionAdapter(value),
   },
   multiple: {
     dataKey: "hjbAccordionMultiple",
@@ -65,8 +70,8 @@ function resolveIndex(items, target) {
  * Adds accordion behavior to an existing element.
  *
  * @param {Element} root
- * @param {{ collapsible?: boolean, multiple?: boolean }} [providedOptions]
- * @returns {{ readonly element: Element, readonly isDestroyed: boolean, readonly options: Readonly<{ collapsible: boolean, multiple: boolean }>, close: (target: number | Element) => boolean, destroy: () => void, isOpen: (target: number | Element) => boolean, open: (target: number | Element) => boolean, toggle: (target: number | Element) => boolean }}
+ * @param {{ collapsible?: boolean, motion?: { enter: Function, leave: Function } | null, multiple?: boolean }} [providedOptions]
+ * @returns {{ readonly element: Element, readonly isDestroyed: boolean, readonly options: Readonly<{ collapsible: boolean, motion: object | null, multiple: boolean }>, close: (target: number | Element) => boolean, destroy: () => void, isOpen: (target: number | Element) => boolean, open: (target: number | Element) => boolean, toggle: (target: number | Element) => boolean }}
  */
 export function initAccordion(root, providedOptions = {}) {
   assertElement(root, "root");
@@ -122,29 +127,35 @@ export function initAccordion(root, providedOptions = {}) {
 
     const expanded = trigger.getAttribute("aria-expanded");
 
+    const state = createStateReflector(item, COMPONENT);
+
     return {
       initialOpen: expanded === null ? !panel.hidden : expanded === "true",
       item,
       panel,
-      state: createStateReflector(item, COMPONENT),
+      state,
       trigger,
+      visibility: createVisibilityMotion(panel, options.motion, (phase) => state.set(phase)),
     };
   });
 
   const openIndexes = new Set();
 
-  function render(index, open) {
+  function setLogicalState(index, open) {
     const item = items[index];
 
     item.trigger.setAttribute("aria-expanded", String(open));
-    item.panel.hidden = !open;
-    item.state.set(open ? "open" : "closed");
 
     if (open) {
       openIndexes.add(index);
     } else {
       openIndexes.delete(index);
     }
+  }
+
+  function setInitialState(index, open) {
+    setLogicalState(index, open);
+    items[index].visibility.set(open);
   }
 
   function syncDisabledState() {
@@ -162,11 +173,11 @@ export function initAccordion(root, providedOptions = {}) {
 
   items.forEach((item, index) => {
     const mayOpen = options.multiple || openIndexes.size === 0;
-    render(index, item.initialOpen && mayOpen);
+    setInitialState(index, item.initialOpen && mayOpen);
   });
 
   if (!options.collapsible && openIndexes.size === 0) {
-    render(0, true);
+    setInitialState(0, true);
   }
 
   syncDisabledState();
@@ -220,16 +231,41 @@ export function initAccordion(root, providedOptions = {}) {
       }
     }
 
-    for (const openIndex of indexesToClose) {
-      render(openIndex, false);
-      dispatchComponentEvent(root, COMPONENT, "close", {
-        detail: { index: openIndex, instance, item: items[openIndex].item },
-      });
+    const transitions = indexesToClose.map((openIndex) => ({
+      action: "close",
+      detail: { index: openIndex, instance, item: items[openIndex].item },
+      index: openIndex,
+      open: false,
+    }));
+
+    transitions.push({ action, detail, index, open });
+
+    for (const transition of transitions) {
+      setLogicalState(transition.index, transition.open);
     }
 
-    render(index, open);
     syncDisabledState();
-    dispatchComponentEvent(root, COMPONENT, action, { detail });
+
+    for (const transition of transitions) {
+      const item = items[transition.index];
+      const complete = () => {
+        dispatchComponentEvent(root, COMPONENT, transition.action, {
+          detail: transition.detail,
+        });
+      };
+      const context = {
+        component: COMPONENT,
+        index: transition.index,
+        instance,
+        item: item.item,
+      };
+
+      if (transition.open) {
+        item.visibility.show(context, complete);
+      } else {
+        item.visibility.hide(context, complete);
+      }
+    }
 
     return true;
   }
@@ -248,6 +284,7 @@ export function initAccordion(root, providedOptions = {}) {
         return;
       }
 
+      items.forEach((item) => item.visibility.destroy());
       lifecycle.destroy();
       restoreAttributes(attributeSnapshots);
       items.forEach((item) => item.state.restore());

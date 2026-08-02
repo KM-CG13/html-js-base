@@ -104,6 +104,15 @@ JavaScriptでは次の規則を使用する。
 - Scroll Lockは参照カウント式とし、最後のOverlayが閉じた時だけ解除する
 - Scroll Lock解除時は既存のinline styleを元の値と優先度へ戻す
 
+## Motion管理
+
+- motion未指定時は同期的に`hidden`を切り替え、既存挙動を維持する
+- Motionアダプターは描画方法だけを担当し、ARIA、`hidden`、`inert`、状態属性はコンポーネントとコアが管理する
+- 論理状態は操作受理時に更新し、完了イベントはmotion完了後に発火する
+- 進行中の処理は新しい操作または`destroy()`でabortする
+- 閉じる途中のパネルは表示を維持するが`inert`にする
+- Animation、Promise、同期完了を同じVisibility Motionコントローラーで扱う
+
 ## フォーム管理
 
 - Form ValidationはネイティブConstraint Validation APIを判定元とし、独自の検証ルールエンジンを持たない

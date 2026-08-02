@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Motion verification | html-js-base</title>
+    <title>Motion adapter verification | html-js-base</title>
     <link rel="stylesheet" href="./motion.css" />
   </head>
   <body>
     <main>
       <p><a href="./index.html">Examplesへ戻る</a></p>
-      <h1>CSS Motion verification</h1>
+      <h1>Motion adapter verification</h1>
       <p>
-        状態属性とCSSの離散トランジションを使い、ライブラリの同期APIを変更せずに動きを追加する検証ページです。
+        AccordionはJavaScriptアダプター、DropdownはCSSの離散トランジションを使い、同期APIを変更せずに動きを追加する検証ページです。
       </p>
       <p id="module-status" role="status">ES Moduleを読み込んでいます。</p>
 
@@ -38,8 +38,8 @@
       <section aria-labelledby="accordion-heading" class="card">
         <h2 id="accordion-heading">Accordion slide</h2>
         <p>
-          CSS
-          Gridの行サイズと離散的な<code>display</code>切替を組み合わせます。未対応環境では即時切替になります。
+          パネルの実寸をWeb Animations
+          APIで<code>0px</code>との間に変化させ、slideUp完了後に<code>hidden</code>を設定します。
         </p>
         <p>状態: <output id="accordion-status"></output></p>
 
@@ -91,7 +91,7 @@
 
       <section aria-labelledby="log-heading" class="card" id="event-log">
         <h2 id="log-heading">イベントログ</h2>
-        <p>状態変更イベントとCSS transitionの開始・終了を新しい順に表示します。</p>
+        <p>状態変更イベント、Motionアダプター、CSS transitionのログを新しい順に表示します。</p>
         <ol id="motion-log"></ol>
       </section>
     </main>

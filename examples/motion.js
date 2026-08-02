@@ -29,6 +29,85 @@ function applyMotionPreview() {
   }
 }
 
+function shouldAnimate() {
+  if (motionPreview.value === "force") {
+    return true;
+  }
+
+  return motionPreview.value !== "reduce" && !reducedMotion.matches;
+}
+
+function createAccordionMotion() {
+  function animateBlockSize(element, context, opening) {
+    if (!shouldAnimate() || typeof element.animate !== "function") {
+      return undefined;
+    }
+
+    const targetBlockSize = opening ? element.getBoundingClientRect().height : 0;
+    const fromBlockSize = Math.max(0, context.fromBlockSize);
+
+    if (fromBlockSize === targetBlockSize) {
+      return undefined;
+    }
+
+    const overflow = element.style.getPropertyValue("overflow");
+    const overflowPriority = element.style.getPropertyPriority("overflow");
+    let restored = false;
+
+    function restoreOverflow() {
+      if (restored) {
+        return;
+      }
+
+      restored = true;
+
+      if (overflow) {
+        element.style.setProperty("overflow", overflow, overflowPriority);
+      } else {
+        element.style.removeProperty("overflow");
+      }
+    }
+
+    element.style.setProperty("overflow", "hidden");
+    appendLog(
+      `accordion adapter: ${opening ? "enter" : "leave"} start (${Math.round(fromBlockSize)}px → ${Math.round(targetBlockSize)}px)`,
+    );
+
+    const animation = element.animate(
+      [{ height: `${fromBlockSize}px` }, { height: `${targetBlockSize}px` }],
+      {
+        duration: 240,
+        easing: "ease",
+        fill: "both",
+      },
+    );
+
+    context.signal.addEventListener(
+      "abort",
+      () => {
+        restoreOverflow();
+        appendLog("accordion adapter: aborted");
+      },
+      { once: true },
+    );
+    animation.finished.then(() => {
+      restoreOverflow();
+      appendLog(`accordion adapter: ${opening ? "enter" : "leave"} finish`);
+    }, restoreOverflow);
+
+    return animation;
+  }
+
+  return Object.freeze({
+    enter(element, context) {
+      return animateBlockSize(element, context, true);
+    },
+    leave(element, context) {
+      return animateBlockSize(element, context, false);
+    },
+  });
+}
+
 function stateText(root, panel, attributeName) {
   return `${root.getAttribute(attributeName)} / hidden=${panel.hidden}`;
 }
@@ -82,7 +161,7 @@ for (const panel of document.querySelectorAll(
   });
 }
 
-initAccordion(accordionRoot);
+initAccordion(accordionRoot, { motion: createAccordionMotion() });
 initDropdown(dropdownRoot);
 renderEnvironment();
 renderStates();
