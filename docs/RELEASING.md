@@ -13,13 +13,18 @@
 | runtime dependencies | なし                                                                        |
 | source map           | 公開する                                                                    |
 | license              | MIT                                                                         |
-| npm publishing       | メタデータ上は有効（未公開）                                                |
+| npm publishing       | 保留（`private: true`）                                                     |
 
-## Final confirmations
+## Deferred publication
+
+現段階では利用者がプロジェクト所有者に限られるため、npm公開よりも実利用を通じたコアAPIの改善を優先する。この文書と公開ゲートは、複数プロジェクトでの配布や外部利用が必要になった時点で再利用する。
+
+## When publication resumes
 
 1. 未検証ブラウザーと支援技術が既知の制限として公開資料に残っていることを確認する
-2. `npm run release:check`と`npm publish --dry-run`を実行する
-3. 実際の公開は明示的な承認を得てから行う
+2. `private: true`を`private: false`へ変更する独立レビューを行う
+3. `npm run release:check`と`npm publish --dry-run`を実行する
+4. 実際の公開は明示的な承認を得てから行う
 
 ## Local release gate
 

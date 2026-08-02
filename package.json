@@ -1,7 +1,7 @@
 {
   "name": "html-js-base",
   "version": "0.4.0",
-  "private": false,
+  "private": true,
   "description": "Framework-independent JavaScript UI modules for existing HTML",
   "license": "MIT",
   "keywords": [

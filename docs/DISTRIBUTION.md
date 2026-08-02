@@ -10,9 +10,9 @@
 
 サンプル、テスト、開発設定、インラインデザイン用CSSはパッケージへ含めない。ブラウザーで実行するランタイム依存パッケージも持たない。
 
-`html-js-base`は2026年8月2日時点でnpm登録が見つからないため公開名候補とするが、実際の公開まで確保は保証されない。repository、bugs、homepageはGitHubリポジトリに合わせ、`private: false`への独立レビューを完了している。実際の`npm publish`は別途明示的な承認を得るまで行わない。
+`html-js-base`は2026年8月2日時点でnpm登録が見つからないため将来の公開名候補とするが、実際の公開まで確保は保証されない。repository、bugs、homepageはGitHubリポジトリに合わせている。当面は実利用を通じた開発を優先し、誤公開防止のため`private: true`を維持する。
 
-ライセンスはMIT Licenseとし、`package.json`のSPDX識別子とルートの`LICENSE`へ反映する。未検証環境は既知の制限として明示する。具体的な作業は[Release procedure](./RELEASING.md)に従う。
+ライセンスはMIT Licenseとし、`package.json`のSPDX識別子とルートの`LICENSE`へ反映する。未検証環境は既知の制限として明示する。npm公開が必要になった場合は[Release procedure](./RELEASING.md)に従う。
 
 ## Module formats
 

@@ -166,4 +166,4 @@
 
 ## 直近の作業
 
-M6のローカル監査と、Windows Firefox／Narrator、iPhone Safariの実機確認は完了。利用できないmacOS、Android、ほかの支援技術は[Release checklist](./docs/RELEASE_CHECKLIST.md)で未検証として管理する。MIT License、公開メタデータ、CI、公開前ゲート、`private: false`へのレビューは完了しており、実際の公開は別途明示的な承認を得て行う。
+M6のローカル監査と、Windows Firefox／Narrator、iPhone Safariの実機確認は完了。利用できないmacOS、Android、ほかの支援技術は[Release checklist](./docs/RELEASE_CHECKLIST.md)で未検証として管理する。npm公開は保留し、`private: true`の開発版として実際のサイトへ導入しながらコアAPI、CSS連携、アニメーション方針を詰める。

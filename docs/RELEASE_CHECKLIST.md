@@ -59,7 +59,7 @@
 - [x] パッケージ名候補、repository、bugs、homepageを設定する（`html-js-base`／GitHub repository）
 - [x] SPDXライセンスを決定し、`LICENSE`と`package.json#license`へ反映する（MIT）
 - [x] source mapを公開するか判断する（ES Modulesとともに公開する）
-- [x] `private: true`を外す変更を独立レビューする
+- [ ] `private: true`を外す変更を独立レビューする（npm公開を保留しているため未実施）
 - [x] `prepack`、`prepublishOnly`、`release:check`で公開前ゲートを用意する
 - [x] GitHub Actionsで`npm ci`と品質チェックを実行する
 - [x] `npm run release:check`が成功する（2026-08-02）

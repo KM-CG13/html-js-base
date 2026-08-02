@@ -4,9 +4,9 @@
 
 フレームワークへ依存せず、既存のHTMLとCSSを尊重しながら、UIの振る舞いとアクセシビリティをES Modulesとして提供します。
 
-## Release status
+## Development status
 
-現在は`0.4.0`の公開候補で、npmにはまだ公開していません。未検証環境は[Browser support](./docs/BROWSER_SUPPORT.md)に明記し、公開前には[Release procedure](./docs/RELEASING.md)のゲートを実行します。
+現在は`0.4.0`の開発版です。当面は実際のサイトで利用しながらコアと公開APIを詰めるため、npm公開を保留し`private: true`を維持します。未検証環境は[Browser support](./docs/BROWSER_SUPPORT.md)に明記しています。
 
 ## Development
 
