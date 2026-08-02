@@ -13,8 +13,8 @@ function supportText(supported) {
 }
 
 function renderEnvironment() {
-  document.querySelector("#discrete-support").textContent = supportText(
-    CSS.supports("transition-behavior", "allow-discrete"),
+  document.querySelector("#web-animations-support").textContent = supportText(
+    typeof Element.prototype.animate === "function",
   );
   document.querySelector("#reduced-motion-status").textContent = reducedMotion.matches
     ? "reduce（アニメーション停止）"
@@ -108,6 +108,60 @@ function createAccordionMotion() {
   });
 }
 
+function createDropdownMotion() {
+  function animateVisibility(element, context, opening) {
+    const surface = element.querySelector("[data-motion-dropdown-surface]") ?? element;
+
+    if (!shouldAnimate() || typeof surface.animate !== "function") {
+      return undefined;
+    }
+
+    const keyframes = opening
+      ? [
+          { opacity: 0, transform: "translateY(-0.35rem)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ]
+      : [
+          { opacity: 1, transform: "translateY(0)" },
+          { opacity: 0, transform: "translateY(-0.35rem)" },
+        ];
+    const action = opening ? "enter" : "leave";
+
+    appendLog(`dropdown adapter: ${action} start`);
+
+    const animation = surface.animate(keyframes, {
+      duration: 160,
+      easing: "ease",
+      fill: "both",
+    });
+
+    context.signal.addEventListener(
+      "abort",
+      () => {
+        appendLog("dropdown adapter: aborted");
+      },
+      { once: true },
+    );
+    animation.finished.then(
+      () => {
+        appendLog(`dropdown adapter: ${action} finish`);
+      },
+      () => {},
+    );
+
+    return animation;
+  }
+
+  return Object.freeze({
+    enter(element, context) {
+      return animateVisibility(element, context, true);
+    },
+    leave(element, context) {
+      return animateVisibility(element, context, false);
+    },
+  });
+}
+
 function stateText(root, panel, attributeName) {
   return `${root.getAttribute(attributeName)} / hidden=${panel.hidden}`;
 }
@@ -148,21 +202,8 @@ for (const [root, component] of [
   }
 }
 
-for (const panel of document.querySelectorAll(
-  "[data-hjb-accordion-panel], [data-hjb-dropdown-panel]",
-)) {
-  const name = panel.matches("[data-hjb-accordion-panel]") ? "accordion" : "dropdown";
-
-  panel.addEventListener("transitionrun", (event) => {
-    appendLog(`${name}: transitionrun (${event.propertyName})`);
-  });
-  panel.addEventListener("transitionend", (event) => {
-    appendLog(`${name}: transitionend (${event.propertyName})`);
-  });
-}
-
 initAccordion(accordionRoot, { motion: createAccordionMotion() });
-initDropdown(dropdownRoot);
+initDropdown(dropdownRoot, { motion: createDropdownMotion() });
 renderEnvironment();
 renderStates();
 reducedMotion.addEventListener("change", renderEnvironment);

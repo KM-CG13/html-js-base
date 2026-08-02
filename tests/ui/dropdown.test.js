@@ -134,6 +134,46 @@ describe("initDropdown", () => {
     expect(closed).toHaveBeenCalledOnce();
   });
 
+  it("restores focus immediately while Escape motion finishes", async () => {
+    const root = createDropdown();
+    const trigger = root.querySelector("[data-hjb-dropdown-trigger]");
+    const panel = root.querySelector("[data-hjb-dropdown-panel]");
+    const closeControl = root.querySelector("[data-hjb-dropdown-close]");
+    let finishLeave;
+    const closed = vi.fn();
+    const instance = initialize(root, {
+      motion: {
+        enter() {},
+        leave: () =>
+          new Promise((resolve) => {
+            finishLeave = resolve;
+          }),
+      },
+    });
+    root.addEventListener("hjb:dropdown:close", closed);
+
+    trigger.focus();
+    trigger.click();
+    closeControl.focus();
+    document.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "Escape" }));
+
+    expect(instance.isOpen).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+    expect(panel.hidden).toBe(false);
+    expect(panel.hasAttribute("inert")).toBe(true);
+    expect(root.dataset.hjbDropdownState).toBe("closing");
+    expect(closed).not.toHaveBeenCalled();
+
+    finishLeave();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(panel.hidden).toBe(true);
+    expect(root.dataset.hjbDropdownState).toBe("closed");
+    expect(closed).toHaveBeenCalledOnce();
+    expect(closed.mock.calls[0][0].detail.reason).toBe("escape");
+  });
+
   it("restores markup on destroy and supports reinitialization", () => {
     const root = createDropdown();
     const trigger = root.querySelector("[data-hjb-dropdown-trigger]");

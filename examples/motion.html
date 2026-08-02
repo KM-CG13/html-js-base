@@ -11,7 +11,7 @@
       <p><a href="./index.html">Examplesへ戻る</a></p>
       <h1>Motion adapter verification</h1>
       <p>
-        AccordionはJavaScriptアダプター、DropdownはCSSの離散トランジションを使い、同期APIを変更せずに動きを追加する検証ページです。
+        AccordionとDropdownへJavaScriptのMotionアダプターを渡し、同期APIを変更せずに動きを追加する検証ページです。
       </p>
       <p id="module-status" role="status">ES Moduleを読み込んでいます。</p>
 
@@ -19,8 +19,8 @@
         <h2 id="support-heading">環境</h2>
         <dl class="support-list">
           <div>
-            <dt><code>transition-behavior: allow-discrete</code></dt>
-            <dd id="discrete-support">確認中</dd>
+            <dt>Web Animations API</dt>
+            <dd id="web-animations-support">確認中</dd>
           </div>
           <div>
             <dt><code>prefers-reduced-motion</code></dt>
@@ -77,21 +77,26 @@
 
       <section aria-labelledby="dropdown-heading" class="card dropdown-card">
         <h2 id="dropdown-heading">Dropdown fade</h2>
-        <p>透明度と位置を変化させ、閉じる時は<code>display</code>を離散的に切り替えます。</p>
+        <p>
+          Web Animations
+          APIで透明度と位置を変化させ、終了後の<code>hidden</code>はMotionコアへ委ねます。
+        </p>
         <p>状態: <output id="dropdown-status"></output></p>
 
         <div data-hjb="dropdown">
           <button type="button" data-hjb-dropdown-trigger aria-expanded="false">操作を開く</button>
           <div data-hjb-dropdown-panel hidden>
-            <a href="#event-log">ログを見る</a>
-            <button type="button" data-hjb-dropdown-close>閉じる</button>
+            <div data-motion-dropdown-surface>
+              <a href="#event-log">ログを見る</a>
+              <button type="button" data-hjb-dropdown-close>閉じる</button>
+            </div>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="log-heading" class="card" id="event-log">
         <h2 id="log-heading">イベントログ</h2>
-        <p>状態変更イベント、Motionアダプター、CSS transitionのログを新しい順に表示します。</p>
+        <p>状態変更イベントとMotionアダプターのログを新しい順に表示します。</p>
         <ol id="motion-log"></ol>
       </section>
     </main>

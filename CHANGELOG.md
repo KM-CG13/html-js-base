@@ -18,6 +18,7 @@
 - AccordionとDropdownのMotion比較・検証ページ
 - AccordionとDropdownの任意指定Motionアダプター
 - Animation／Promiseの中断と`opening`／`closing`を管理するVisibility Motionコア
+- Dropdownのopacity／translate Motionアダプター例
 
 ### Changed
 

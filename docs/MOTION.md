@@ -28,7 +28,7 @@ Accordion、Dropdownは`motion`オプションを指定しない場合、閉じ�
 
 この例は必須CSSではなく、対応ブラウザーでのprogressive enhancement用である。動きがなくても情報と操作を失わないことを前提とする。
 
-開発サーバーの`/examples/motion.html`では、Accordionの実寸heightアダプターとDropdownのCSSフェードを比較できる。ページ内には離散トランジションの対応状況、現在の状態属性、コンポーネントイベント、アダプター、transitionのログを表示する。既定では`prefers-reduced-motion`を尊重し、開発者向けプレビューモードで動きの強制表示と停止を比較できる。
+開発サーバーの`/examples/motion.html`では、Accordionの実寸heightアダプターとDropdownのopacity／translateアダプターを確認できる。ページ内にはWeb Animations APIの対応状況、現在の状態属性、コンポーネントイベントとアダプターのログを表示する。既定では`prefers-reduced-motion`を尊重し、開発者向けプレビューモードで動きの強制表示と停止を比較できる。
 
 ## Motionアダプター
 
@@ -79,4 +79,4 @@ initAccordion(element, { motion });
 - アニメーション失敗時もARIA属性、`hidden`、内部状態を最終状態へそろえる
 - 処理前イベントのキャンセルと完了イベントの発火順を維持する
 
-`/examples/motion.html`のheightアダプターは`max-height`を使わず、描画時の実寸をWeb Animations APIへ渡す。アニメーション中だけ設定したinline styleは完了・中断の両方で元へ戻す。
+`/examples/motion.html`のheightアダプターは`max-height`を使わず、描画時の実寸をWeb Animations APIへ渡す。アニメーション中だけ設定したinline styleは完了・中断の両方で元へ戻す。Dropdownは配置を担うパネルではなく内側のsurfaceへopacityとtranslateを適用し、`position`や配置用`transform`との競合を避ける。

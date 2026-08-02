@@ -1,6 +1,4 @@
 :root {
-  --motion-duration: 0ms;
-  --motion-duration-short: 0ms;
   color: #172033;
   font-family: system-ui, sans-serif;
   line-height: 1.6;
@@ -122,8 +120,11 @@ a:focus-visible {
   z-index: 1;
   top: calc(100% + 0.35rem);
   left: 0;
-  display: grid;
   min-width: 14rem;
+}
+
+[data-motion-dropdown-surface] {
+  display: grid;
   gap: 0.75rem;
   padding: 1rem;
   border: 1px solid #8792a5;
@@ -139,35 +140,4 @@ a:focus-visible {
 #motion-log {
   min-height: 2rem;
   padding-left: 1.5rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion-preview="reduce"]) {
-    --motion-duration: 240ms;
-    --motion-duration-short: 160ms;
-  }
-}
-
-:root[data-motion-preview="force"] {
-  --motion-duration: 240ms;
-  --motion-duration-short: 160ms;
-}
-
-[data-hjb-dropdown-panel] {
-  transition:
-    opacity var(--motion-duration-short) ease,
-    translate var(--motion-duration-short) ease,
-    display var(--motion-duration-short) allow-discrete;
-}
-
-[data-hjb-dropdown-state="closed"] [data-hjb-dropdown-panel] {
-  opacity: 0;
-  translate: 0 -0.35rem;
-}
-
-@starting-style {
-  [data-hjb-dropdown-state="open"] [data-hjb-dropdown-panel] {
-    opacity: 0;
-    translate: 0 -0.35rem;
-  }
 }

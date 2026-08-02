@@ -14,11 +14,6 @@ function loadFixture() {
 describe("motion example", () => {
   beforeEach(() => {
     vi.resetModules();
-    vi.stubGlobal("CSS", {
-      supports: vi.fn((property, value) => {
-        return property === "transition-behavior" && value === "allow-discrete";
-      }),
-    });
     vi.stubGlobal(
       "matchMedia",
       vi.fn(() => ({
@@ -41,7 +36,9 @@ describe("motion example", () => {
     expect(document.querySelector("#module-status").textContent).toBe(
       "ES Moduleを読み込みました。",
     );
-    expect(document.querySelector("#discrete-support").textContent).toBe("対応");
+    expect(document.querySelector("#web-animations-support").textContent).toBe(
+      "未対応（即時切替）",
+    );
     expect(document.querySelector("#reduced-motion-status").textContent).toBe("no-preference");
     expect(firstItem.getAttribute("data-hjb-accordion-state")).toBe("open");
 
@@ -93,5 +90,46 @@ describe("motion example", () => {
     expect(firstItem.dataset.hjbAccordionState).toBe("closed");
     expect(panel.hidden).toBe(true);
     expect(cancel).toHaveBeenCalledOnce();
+  });
+
+  it("keeps a dropdown panel visible and inert until its leave animation finishes", async () => {
+    await import("../../examples/motion.js");
+
+    const dropdown = document.querySelector('[data-hjb="dropdown"]');
+    const trigger = dropdown.querySelector("[data-hjb-dropdown-trigger]");
+    const panel = dropdown.querySelector("[data-hjb-dropdown-panel]");
+    const surface = dropdown.querySelector("[data-motion-dropdown-surface]");
+    const preview = document.querySelector("#motion-preview");
+    let finishClose;
+    const closeCancel = vi.fn();
+
+    preview.value = "force";
+    preview.dispatchEvent(new Event("change", { bubbles: true }));
+    surface.animate = vi
+      .fn()
+      .mockReturnValueOnce({ cancel: vi.fn(), finished: Promise.resolve() })
+      .mockReturnValueOnce({
+        cancel: closeCancel,
+        finished: new Promise((resolve) => {
+          finishClose = resolve;
+        }),
+      });
+
+    trigger.click();
+    await Promise.resolve();
+    await Promise.resolve();
+    trigger.click();
+
+    expect(dropdown.dataset.hjbDropdownState).toBe("closing");
+    expect(panel.hidden).toBe(false);
+    expect(panel.hasAttribute("inert")).toBe(true);
+
+    finishClose();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(dropdown.dataset.hjbDropdownState).toBe("closed");
+    expect(panel.hidden).toBe(true);
+    expect(closeCancel).toHaveBeenCalledOnce();
   });
 });
