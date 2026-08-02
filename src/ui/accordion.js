@@ -9,6 +9,7 @@ import { dispatchComponentEvent } from "../core/events.js";
 import { createInstanceStore } from "../core/instances.js";
 import { createLifecycle } from "../core/lifecycle.js";
 import { parseBoolean, resolveOptions } from "../core/options.js";
+import { createStateReflector } from "../core/state.js";
 
 const COMPONENT = "accordion";
 const ROOT_SELECTOR = '[data-hjb="accordion"]';
@@ -125,6 +126,7 @@ export function initAccordion(root, providedOptions = {}) {
       initialOpen: expanded === null ? !panel.hidden : expanded === "true",
       item,
       panel,
+      state: createStateReflector(item, COMPONENT),
       trigger,
     };
   });
@@ -136,6 +138,7 @@ export function initAccordion(root, providedOptions = {}) {
 
     item.trigger.setAttribute("aria-expanded", String(open));
     item.panel.hidden = !open;
+    item.state.set(open ? "open" : "closed");
 
     if (open) {
       openIndexes.add(index);
@@ -247,6 +250,7 @@ export function initAccordion(root, providedOptions = {}) {
 
       lifecycle.destroy();
       restoreAttributes(attributeSnapshots);
+      items.forEach((item) => item.state.restore());
       instanceStore.delete(root);
     },
     isOpen(target) {

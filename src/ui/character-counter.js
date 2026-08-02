@@ -9,6 +9,7 @@ import { dispatchComponentEvent } from "../core/events.js";
 import { createInstanceStore } from "../core/instances.js";
 import { createLifecycle } from "../core/lifecycle.js";
 import { parseNumber, resolveOptions } from "../core/options.js";
+import { createStateReflector } from "../core/state.js";
 
 const COMPONENT = "character-counter";
 const ROOT_SELECTOR = '[data-hjb="character-counter"]';
@@ -82,6 +83,7 @@ export function initCharacterCounter(root, providedOptions = {}) {
   }
 
   const lifecycle = createLifecycle();
+  const state = createStateReflector(root, COMPONENT);
   const snapshots = [
     ...snapshotAttributes(input, ["aria-describedby", "maxlength"]),
     ...snapshotAttributes(output, ["aria-live", "id"]),
@@ -104,7 +106,7 @@ export function initCharacterCounter(root, providedOptions = {}) {
     const previousCount = count;
     count = input.value.length;
     output.textContent = renderTemplate(options.template, count, maximum);
-    root.dataset.hjbCharacterCounterState = count > maximum ? "exceeded" : "valid";
+    state.set(count > maximum ? "exceeded" : "valid");
 
     if (count !== previousCount) {
       dispatchComponentEvent(root, COMPONENT, "update", {
@@ -114,7 +116,6 @@ export function initCharacterCounter(root, providedOptions = {}) {
     return true;
   }
 
-  const rootStateSnapshot = snapshotAttributes(root, ["data-hjb-character-counter-state"]);
   instance = Object.freeze({
     get count() {
       return count;
@@ -132,7 +133,7 @@ export function initCharacterCounter(root, providedOptions = {}) {
       if (lifecycle.destroyed) return;
       lifecycle.destroy();
       restoreAttributes(snapshots);
-      restoreAttributes(rootStateSnapshot);
+      state.restore();
       output.textContent = outputText;
       instanceStore.delete(root);
     },

@@ -24,6 +24,8 @@
 
 トリガーにはネイティブの`button`を使用する。初期状態は`aria-expanded`を優先し、省略されている場合はパネルの`hidden`属性から決定する。初期化後、`aria-expanded`と`hidden`は同期される。
 
+各項目には`data-hjb-accordion-state="open"`または`"closed"`も反映され、利用側CSSの状態フックとして使える。
+
 JavaScript無効時にも内容を読めるようにする場合、初期HTMLのパネルには`hidden`を付けない。初期化時に`aria-expanded="false"`のパネルが非表示になる。一方、初期化前の表示変化を避けることが優先されるページでは、閉じたパネルへあらかじめ`hidden`を付ける。
 
 ## JavaScript

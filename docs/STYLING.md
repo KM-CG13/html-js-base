@@ -14,6 +14,22 @@ Accordion、Tabs、フォーム機能などは、ブラウザー標準の`hidden
 
 Dropdownの配置、Drawerの位置、Toastの固定表示など、レイアウトに関わる部分は利用側のCSSで定義する。
 
+## 状態をスタイルする
+
+見た目に状態が必要なコンポーネントは、コンポーネント固有の状態属性を反映する。ARIA属性や`hidden`はアクセシビリティと表示制御に使い、サイト固有の装飾には状態属性を利用できる。
+
+```css
+[data-hjb-accordion-state="open"] > h2 {
+  font-weight: 700;
+}
+
+[data-hjb-dropdown-state="open"] [data-hjb-dropdown-trigger] {
+  background: Canvas;
+}
+```
+
+利用できる属性と値は[Public surface inventory](./PUBLIC_SURFACE.md)にまとめている。アニメーションの現在の制約と今後の方針は[Motion policy](./MOTION.md)を参照する。
+
 ## 最小CSS例
 
 [examples/minimal.css](../examples/minimal.css)に、次の要素だけを含むコピー用の例を用意している。

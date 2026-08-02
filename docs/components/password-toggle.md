@@ -26,4 +26,6 @@ const password = initPasswordToggle(element);
 
 ボタンへ`aria-controls`、`aria-pressed`、現在の操作を表す`aria-label`を設定する。ラベル用要素がある場合は表示文言も同期する。
 
+ルート要素には`data-hjb-password-toggle-state="visible"`または`"hidden"`が反映される。
+
 APIは`show()`、`hide()`、`toggle()`、`isVisible`、`destroy()`。イベントは`before-show`、`show`、`before-hide`、`hide`で、`before-*`はキャンセルできる。

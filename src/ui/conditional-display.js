@@ -8,6 +8,7 @@ import { dispatchComponentEvent } from "../core/events.js";
 import { createInstanceStore } from "../core/instances.js";
 import { createLifecycle } from "../core/lifecycle.js";
 import { parseBoolean, resolveOptions } from "../core/options.js";
+import { createStateReflector } from "../core/state.js";
 
 const COMPONENT = "conditional-display";
 const ROOT_SELECTOR = '[data-hjb="conditional-display"]';
@@ -102,6 +103,7 @@ export function initConditionalDisplay(root, providedOptions = {}) {
     resolveOptions(root, DEFAULT_OPTIONS, providedOptions, OPTION_SCHEMA),
   );
   const lifecycle = createLifecycle();
+  const state = createStateReflector(root, COMPONENT);
   const panelSnapshot = snapshotAttributes(panel, ["hidden"]);
   const affectedControls = Array.from(
     panel.querySelectorAll("button, fieldset, input, optgroup, option, select, textarea"),
@@ -115,6 +117,7 @@ export function initConditionalDisplay(root, providedOptions = {}) {
 
   function render(nextShown) {
     panel.hidden = !nextShown;
+    state.set(nextShown ? "shown" : "hidden");
 
     if (options.disableWhenHidden) {
       for (const control of affectedControls) {
@@ -164,6 +167,7 @@ export function initConditionalDisplay(root, providedOptions = {}) {
       lifecycle.destroy();
       restoreAttributes(panelSnapshot);
       restoreAttributes(disabledSnapshots);
+      state.restore();
       instanceStore.delete(root);
     },
     refresh,

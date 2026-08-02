@@ -30,11 +30,13 @@ describe("initAccordion", () => {
 
     const trigger = root.querySelector("[data-hjb-accordion-trigger]");
     const panel = root.querySelector("[data-hjb-accordion-panel]");
+    const item = root.querySelector("[data-hjb-accordion-item]");
 
     expect(trigger.type).toBe("button");
     expect(trigger.getAttribute("aria-controls")).toBe(panel.id);
     expect(panel.getAttribute("aria-labelledby")).toBe(trigger.id);
     expect(panel.hidden).toBe(false);
+    expect(item.getAttribute("data-hjb-accordion-state")).toBe("open");
   });
 
   it("keeps one item open by default", () => {
@@ -50,6 +52,8 @@ describe("initAccordion", () => {
     expect(triggers[0].getAttribute("aria-expanded")).toBe("false");
     expect(panels[0].hidden).toBe(true);
     expect(panels[1].hidden).toBe(false);
+    expect(panels[0].closest("[data-hjb-accordion-item]").dataset.hjbAccordionState).toBe("closed");
+    expect(panels[1].closest("[data-hjb-accordion-item]").dataset.hjbAccordionState).toBe("open");
   });
 
   it("uses aria-expanded as the initial state when markup is inconsistent", () => {
@@ -141,6 +145,7 @@ describe("initAccordion", () => {
     const root = createAccordion();
     const trigger = root.querySelector("[data-hjb-accordion-trigger]");
     const panel = root.querySelector("[data-hjb-accordion-panel]");
+    const item = root.querySelector("[data-hjb-accordion-item]");
     const instance = initAccordion(root);
     const clickListener = vi.fn();
 
@@ -155,6 +160,7 @@ describe("initAccordion", () => {
     expect(trigger.hasAttribute("aria-controls")).toBe(false);
     expect(panel.hasAttribute("id")).toBe(false);
     expect(panel.hasAttribute("aria-labelledby")).toBe(false);
+    expect(item.hasAttribute("data-hjb-accordion-state")).toBe(false);
     expect(instance.isOpen(0)).toBe(false);
     expect(initAccordion(root)).not.toBe(instance);
   });

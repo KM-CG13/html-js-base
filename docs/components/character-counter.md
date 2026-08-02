@@ -22,4 +22,6 @@ const counter = initCharacterCounter(element);
 
 カウント方法はネイティブ`maxlength`と合わせてJavaScriptの`value.length`（UTF-16コード単位）とする。書記素単位のカウントは行わない。
 
+ルート要素には`data-hjb-character-counter-state="valid"`または`"exceeded"`が反映される。
+
 APIは`count`、`maximum`、`remaining`、`update()`、`destroy()`。値が変化すると`hjb:character-counter:update`を発火する。

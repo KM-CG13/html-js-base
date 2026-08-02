@@ -30,6 +30,7 @@ describe("initConditionalDisplay", () => {
     expect(instance.isShown).toBe(false);
     expect(panel.hidden).toBe(true);
     expect(fields[0].disabled).toBe(true);
+    expect(root.getAttribute("data-hjb-conditional-display-state")).toBe("hidden");
 
     trigger.checked = true;
     trigger.dispatchEvent(new Event("change", { bubbles: true }));
@@ -38,6 +39,7 @@ describe("initConditionalDisplay", () => {
     expect(panel.hidden).toBe(false);
     expect(fields[0].disabled).toBe(false);
     expect(fields[1].disabled).toBe(true);
+    expect(root.getAttribute("data-hjb-conditional-display-state")).toBe("shown");
   });
 
   it("supports select values", () => {
@@ -99,6 +101,7 @@ describe("initConditionalDisplay", () => {
     expect(panel.hidden).toBe(false);
     expect(fields[0].disabled).toBe(false);
     expect(fields[1].disabled).toBe(true);
+    expect(root.hasAttribute("data-hjb-conditional-display-state")).toBe(false);
     expect(instance.isDestroyed).toBe(true);
   });
 

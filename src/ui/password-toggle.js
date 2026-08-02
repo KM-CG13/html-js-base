@@ -9,6 +9,7 @@ import { dispatchComponentEvent } from "../core/events.js";
 import { createInstanceStore } from "../core/instances.js";
 import { createLifecycle } from "../core/lifecycle.js";
 import { resolveOptions } from "../core/options.js";
+import { createStateReflector } from "../core/state.js";
 
 const COMPONENT = "password-toggle";
 const ROOT_SELECTOR = '[data-hjb="password-toggle"]';
@@ -70,6 +71,7 @@ export function initPasswordToggle(root, providedOptions = {}) {
     resolveOptions(root, DEFAULT_OPTIONS, providedOptions, OPTION_SCHEMA),
   );
   const lifecycle = createLifecycle();
+  const state = createStateReflector(root, COMPONENT);
   const label = toggle.querySelector(LABEL_SELECTOR);
   const snapshots = [
     ...snapshotAttributes(input, ["id", "type"]),
@@ -88,6 +90,7 @@ export function initPasswordToggle(root, providedOptions = {}) {
     input.type = visible ? "text" : "password";
     toggle.setAttribute("aria-label", accessibleLabel);
     toggle.setAttribute("aria-pressed", String(visible));
+    state.set(visible ? "visible" : "hidden");
     if (label) label.textContent = accessibleLabel;
   }
 
@@ -128,6 +131,7 @@ export function initPasswordToggle(root, providedOptions = {}) {
       if (lifecycle.destroyed) return;
       lifecycle.destroy();
       restoreAttributes(snapshots);
+      state.restore();
       if (label && labelText !== null) label.textContent = labelText;
       instanceStore.delete(root);
     },

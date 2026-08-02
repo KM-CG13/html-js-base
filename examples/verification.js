@@ -128,7 +128,10 @@ async function runVerification() {
     const component = getInstance(root);
     component.close(1);
     root.querySelectorAll("[data-hjb-accordion-trigger]")[1].click();
-    return component.isOpen(1);
+    return (
+      component.isOpen(1) &&
+      root.querySelectorAll("[data-hjb-accordion-item]")[1].dataset.hjbAccordionState === "open"
+    );
   });
 
   await runCase("Tabsキーボード", () => {
@@ -166,7 +169,11 @@ async function runVerification() {
     trigger.focus();
     component.open();
     dispatchKey(document, "Escape");
-    return !component.isOpen && document.activeElement === trigger;
+    return (
+      !component.isOpen &&
+      document.activeElement === trigger &&
+      root.dataset.hjbDropdownState === "closed"
+    );
   });
 
   await runCase("DrawerとScroll Lock", () => {
@@ -206,9 +213,12 @@ async function runVerification() {
   await runCase("Password Toggle", () => {
     const root = fixture.querySelector('[data-hjb="password-toggle"]');
     const component = getInstance(root);
-    const shown = component.show() && root.querySelector("input").type === "text";
+    const shown =
+      component.show() &&
+      root.querySelector("input").type === "text" &&
+      root.dataset.hjbPasswordToggleState === "visible";
     component.hide();
-    return shown;
+    return shown && root.dataset.hjbPasswordToggleState === "hidden";
   });
 
   await runCase("Character Counter", () => {
@@ -217,7 +227,10 @@ async function runVerification() {
     const input = root.querySelector("textarea");
     input.value = "12345";
     input.dispatchEvent(new InputEvent("input", { bubbles: true }));
-    const passed = component.count === 5 && component.remaining === 15;
+    const passed =
+      component.count === 5 &&
+      component.remaining === 15 &&
+      root.dataset.hjbCharacterCounterState === "valid";
     input.value = "";
     component.update();
     return passed;
@@ -229,10 +242,10 @@ async function runVerification() {
     const control = root.querySelector("[data-hjb-conditional-display-control]");
     control.checked = true;
     control.dispatchEvent(new Event("change", { bubbles: true }));
-    const shown = component.isShown;
+    const shown = component.isShown && root.dataset.hjbConditionalDisplayState === "shown";
     control.checked = false;
     component.refresh();
-    return shown && !component.isShown;
+    return shown && !component.isShown && root.dataset.hjbConditionalDisplayState === "hidden";
   });
 
   const passed = automatedResults.filter((result) => result.passed).length;

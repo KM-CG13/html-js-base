@@ -11,6 +11,7 @@ import { createInstanceStore } from "../core/instances.js";
 import { getLayerStack } from "../core/layer-stack.js";
 import { createLifecycle } from "../core/lifecycle.js";
 import { parseBoolean, resolveOptions } from "../core/options.js";
+import { createStateReflector } from "../core/state.js";
 
 const COMPONENT = "dropdown";
 const ROOT_SELECTOR = '[data-hjb="dropdown"]';
@@ -94,6 +95,7 @@ export function initDropdown(root, providedOptions = {}) {
   panel.setAttribute("aria-labelledby", ensureId(trigger, "hjb-dropdown-trigger").id);
 
   const lifecycle = createLifecycle();
+  const state = createStateReflector(root, COMPONENT);
   const stack = getLayerStack(root.ownerDocument);
   let layerRegistration = null;
   let previousFocus = null;
@@ -103,6 +105,7 @@ export function initDropdown(root, providedOptions = {}) {
     openState = open;
     trigger.setAttribute("aria-expanded", String(open));
     panel.hidden = !open;
+    state.set(open ? "open" : "closed");
   }
 
   function releaseLayer() {
@@ -195,6 +198,7 @@ export function initDropdown(root, providedOptions = {}) {
       releaseLayer();
       lifecycle.destroy();
       restoreAttributes(attributeSnapshots);
+      state.restore();
       instanceStore.delete(root);
     },
     open() {

@@ -56,6 +56,7 @@ initAccordion(document.querySelector('[data-hjb="accordion"]'));
 - [API reference](./docs/API.md)
 - [Auto initialization](./docs/AUTO_INIT.md)
 - [Styling](./docs/STYLING.md)
+- [Motion policy](./docs/MOTION.md)
 - [Distribution and versioning](./docs/DISTRIBUTION.md)
 - [Accessibility quality](./docs/ACCESSIBILITY.md)
 - [Public surface inventory](./docs/PUBLIC_SURFACE.md)

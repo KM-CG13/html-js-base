@@ -48,6 +48,7 @@ describe("initDropdown", () => {
     expect(panel.getAttribute("aria-labelledby")).toBe(trigger.id);
     expect(instance.isOpen).toBe(false);
     expect(panel.hidden).toBe(true);
+    expect(root.getAttribute("data-hjb-dropdown-state")).toBe("closed");
   });
 
   it("toggles from the trigger and closes from a marked control", () => {
@@ -57,6 +58,7 @@ describe("initDropdown", () => {
 
     trigger.click();
     expect(instance.isOpen).toBe(true);
+    expect(root.getAttribute("data-hjb-dropdown-state")).toBe("open");
 
     root.querySelector("[data-hjb-dropdown-close]").click();
     expect(instance.isOpen).toBe(false);
@@ -108,6 +110,7 @@ describe("initDropdown", () => {
 
     expect(trigger.hasAttribute("id")).toBe(false);
     expect(trigger.hasAttribute("aria-controls")).toBe(false);
+    expect(root.hasAttribute("data-hjb-dropdown-state")).toBe(false);
     expect(instance.isDestroyed).toBe(true);
     expect(initialize(root)).not.toBe(instance);
   });

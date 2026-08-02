@@ -65,7 +65,12 @@ describe("initAll", () => {
       </div>
     `;
 
-    expect(initAll(document)).toHaveLength(2);
+    const instances = initAll(document);
+    const root = document.querySelector('[data-hjb~="character-counter"]');
+
+    expect(instances).toHaveLength(2);
+    expect(root.getAttribute("data-hjb-character-counter-state")).toBe("valid");
+    expect(root.getAttribute("data-hjb-password-toggle-state")).toBe("hidden");
   });
 
   it("rejects unknown markers and option names", () => {

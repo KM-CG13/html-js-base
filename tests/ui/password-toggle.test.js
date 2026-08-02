@@ -31,6 +31,7 @@ describe("initPasswordToggle", () => {
     expect(button.getAttribute("aria-controls")).toBe(input.id);
     expect(button.getAttribute("aria-pressed")).toBe("false");
     expect(button.getAttribute("aria-label")).toBe("表示する");
+    expect(root.getAttribute("data-hjb-password-toggle-state")).toBe("hidden");
 
     button.click();
 
@@ -38,6 +39,7 @@ describe("initPasswordToggle", () => {
     expect(input.type).toBe("text");
     expect(button.getAttribute("aria-pressed")).toBe("true");
     expect(button.textContent.trim()).toBe("隠す");
+    expect(root.getAttribute("data-hjb-password-toggle-state")).toBe("visible");
   });
 
   it("supports show, hide, and cancelable events", () => {
@@ -78,6 +80,7 @@ describe("initPasswordToggle", () => {
     expect(button.hasAttribute("type")).toBe(false);
     expect(button.hasAttribute("aria-pressed")).toBe(false);
     expect(button.textContent.trim()).toBe("表示");
+    expect(root.hasAttribute("data-hjb-password-toggle-state")).toBe(false);
     expect(instance.isDestroyed).toBe(true);
   });
 

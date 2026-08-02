@@ -22,6 +22,8 @@ import { initDropdown } from "html-js-base";
 const dropdown = initDropdown(document.querySelector('[data-hjb="dropdown"]'));
 ```
 
+ルート要素には`data-hjb-dropdown-state="open"`または`"closed"`が反映される。
+
 ## オプション
 
 | 名前             | 初期値 | data属性                             | 説明                                           |

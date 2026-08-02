@@ -58,7 +58,7 @@ instance.destroy();
 | -------------- | --------------------------------- | ---------------------------- |
 | 自動初期化     | `data-hjb="{component}"`          | `data-hjb="accordion"`       |
 | 部品指定       | `data-hjb-{component}-{part}`     | `data-hjb-accordion-trigger` |
-| 状態           | `data-hjb-state="{state}"`        | `data-hjb-state="open"`      |
+| 状態           | `data-hjb-{component}-state`      | `data-hjb-dropdown-state`    |
 | CSSクラス      | `hjb-{component}`                 | `hjb-accordion`              |
 | 状態クラス     | `hjb-is-{state}`                  | `hjb-is-open`                |
 | イベント       | `hjb:{component}:{action}`        | `hjb:accordion:open`         |
@@ -71,6 +71,8 @@ JavaScriptでは次の規則を使用する。
 - クラス名はPascalCase
 - 定数はUPPER_SNAKE_CASE
 - 公開関数と公開定数にはJSDocを書く
+
+状態属性は複数コンポーネントが同じルート要素を共有しても衝突しないよう、コンポーネント名を含める。ライブラリはCSSクラスを自動付与せず、状態を反映する必要がある場合は`data-hjb-{component}-state`を使用する。
 
 ## イベント
 

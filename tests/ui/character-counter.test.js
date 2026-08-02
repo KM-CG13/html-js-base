@@ -25,6 +25,7 @@ describe("initCharacterCounter", () => {
 
     expect(output.textContent).toBe("残り10文字");
     expect(input.getAttribute("aria-describedby")).toContain(output.id);
+    expect(root.getAttribute("data-hjb-character-counter-state")).toBe("valid");
     input.value = "abcd";
     input.dispatchEvent(new InputEvent("input", { bubbles: true }));
 

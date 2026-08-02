@@ -27,6 +27,8 @@ const conditional = initConditionalDisplay(element);
 
 非表示中は既定でパネル内のフォーム部品を`disabled`にする。これにより非表示の必須項目が送信を妨げず、フォームデータにも含まれない。元から`disabled`だった項目は再表示後も無効のまま維持する。無効化が不要な場合は`disableWhenHidden: false`を指定する。
 
+ルート要素には`data-hjb-conditional-display-state="shown"`または`"hidden"`が反映される。
+
 APIは`isShown`、`refresh()`、`destroy()`。イベントは`before-show`、`show`、`before-hide`、`hide`で、`before-*`はキャンセルできる。
 
 JavaScript無効時も入力できるよう、初期HTMLではパネルを`hidden`にしないことを推奨する。
