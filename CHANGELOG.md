@@ -15,6 +15,7 @@
 - MIT License
 - CSS連携用のコンポーネント固有状態属性と共通の状態反映コア
 - CSSアニメーションと将来のJavaScriptアダプターの方針
+- AccordionとDropdownのCSS Motion検証ページ
 
 ### Changed
 

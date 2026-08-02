@@ -28,6 +28,8 @@ Accordion、Dropdown、Conditional Displayは閉じる時に`hidden`を即時反
 
 この例は必須CSSではなく、対応ブラウザーでのprogressive enhancement用である。動きがなくても情報と操作を失わないことを前提とする。
 
+開発サーバーの`/examples/motion.html`では、AccordionのスライドとDropdownのフェードを状態属性・`hidden`・CSSだけで組み合わせた例を確認できる。ページ内には離散トランジションの対応状況、現在の状態属性、コンポーネントイベントとtransitionのログを表示する。既定では`prefers-reduced-motion`を尊重し、開発者向けプレビューモードで動きの強制表示と停止を比較できる。
+
 ## JavaScriptアニメーションを追加する場合
 
 CSSだけで扱えないスライドアップ／ダウンには、将来コンポーネントへアニメーションアダプターを渡す方式を検討する。コアへ追加する前に、少なくともAccordionとDropdownの実サイト利用で次を確認する。
