@@ -1,0 +1,78 @@
+{
+  "name": "html-js-base",
+  "version": "0.4.0",
+  "private": false,
+  "description": "Framework-independent JavaScript UI modules for existing HTML",
+  "license": "MIT",
+  "keywords": [
+    "accessibility",
+    "es-modules",
+    "html",
+    "ui-components",
+    "vanilla-javascript"
+  ],
+  "homepage": "https://github.com/KM-CG13/html-js-base#readme",
+  "bugs": {
+    "url": "https://github.com/KM-CG13/html-js-base/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KM-CG13/html-js-base.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist/package",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./dist/package/index.js",
+    "./auto-init": "./dist/package/auto-init.js",
+    "./accordion": "./dist/package/ui/accordion.js",
+    "./character-counter": "./dist/package/ui/character-counter.js",
+    "./conditional-display": "./dist/package/ui/conditional-display.js",
+    "./drawer": "./dist/package/ui/drawer.js",
+    "./dropdown": "./dist/package/ui/dropdown.js",
+    "./form-validation": "./dist/package/ui/form-validation.js",
+    "./modal": "./dist/package/ui/modal.js",
+    "./password-toggle": "./dist/package/ui/password-toggle.js",
+    "./tabs": "./dist/package/ui/tabs.js",
+    "./toast": "./dist/package/ui/toast.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "rollup --config",
+    "build:examples": "vite build examples --config vite.config.js --outDir ../dist/examples --emptyOutDir false",
+    "check": "npm run lint && npm run format:check && npm run test && npm run build && npm run verify:package && npm run build:examples",
+    "dev": "vite",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "prepack": "npm run build && npm run verify:package",
+    "prepublishOnly": "npm run release:check",
+    "release:check": "npm run check && npm run test:accessibility && npm run test:keyboard && npm audit --omit=dev --audit-level=high && npm run verify:release && npm pack --dry-run --ignore-scripts",
+    "test": "vitest run",
+    "test:accessibility": "vitest run tests/accessibility",
+    "test:keyboard": "vitest run tests/ui/tabs.test.js tests/ui/modal.test.js tests/ui/dropdown.test.js tests/ui/overlay-integration.test.js tests/ui/form-validation.test.js",
+    "test:watch": "vitest",
+    "verify:package": "node scripts/verify-package.mjs",
+    "verify:release": "node scripts/verify-release.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "axe-core": "^4.12.1",
+    "eslint": "^10.8.0",
+    "globals": "^17.8.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.9.6",
+    "rollup": "^4.62.3",
+    "vite": "^8.2.0",
+    "vitest": "^4.1.10"
+  }
+}
