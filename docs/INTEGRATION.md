@@ -30,3 +30,5 @@ AccordionとDropdownの装飾は、公開済みの`data-hjb-*-state`を使用す
 | API一覧のTabs名が実装と一致していなかった                                    | 実装済みの`select()`／`selectedIndex`へ文書を修正する。公開APIの変更は行わない                                                          |
 
 このfixtureで新たなコアAPIは必要にならなかった。次の判断は、実際のサイトへ導入した時に上記の重複が再発するかを基準にする。
+
+コンポーネントをサイトへコピーして試す場合は[Parts catalog](./PARTS_CATALOG.md)を使用する。統合fixtureが複数UIの所有境界を確認するのに対し、パーツリストはコンポーネント単位の初期HTML、CSS、初期化コードと変更箇所を提供する。
