@@ -39,6 +39,7 @@ describe("motion example", () => {
     expect(document.querySelector("#web-animations-support").textContent).toBe(
       "未対応（即時切替）",
     );
+    expect(document.querySelector("#discrete-support").textContent).toBe("未対応（即時切替）");
     expect(document.querySelector("#reduced-motion-status").textContent).toBe("no-preference");
     expect(firstItem.getAttribute("data-hjb-accordion-state")).toBe("open");
 
@@ -56,6 +57,31 @@ describe("motion example", () => {
     preview.value = "force";
     preview.dispatchEvent(new Event("change", { bubbles: true }));
     expect(document.documentElement.dataset.motionPreview).toBe("force");
+  });
+
+  it("toggles the CSS discrete probe independently from component hidden state", async () => {
+    await import("../../examples/motion.js");
+
+    const root = document.querySelector("[data-discrete-state]");
+    const trigger = document.querySelector("#discrete-toggle");
+    const panel = document.querySelector("[data-discrete-panel]");
+
+    trigger.click();
+
+    expect(root.dataset.discreteState).toBe("closed");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(document.querySelector("#discrete-status").textContent).toContain("closed");
+
+    const transition = new Event("transitionend");
+    Object.defineProperty(transition, "propertyName", { value: "display" });
+    panel.dispatchEvent(transition);
+    expect(document.querySelector("#motion-log").textContent).toContain(
+      "css probe: transitionend (display, display=block)",
+    );
+
+    trigger.click();
+    expect(root.dataset.discreteState).toBe("open");
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
   });
 
   it("keeps an accordion panel visible until its height animation finishes", async () => {

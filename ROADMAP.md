@@ -136,7 +136,7 @@
 - [x] コンポーネント固有の状態属性と破棄時の復元を共通化する
 - [x] CSSアニメーションと将来のJavaScriptアダプターの境界を文書化する
 - [ ] 実サイトでAccordionとDropdownの状態属性を利用する
-- [ ] 対応ブラウザーでCSSの離散トランジションを検証する
+- [x] 対応ブラウザーでCSSの離散トランジションを検証する
 - [x] スライドアップ／ダウンにJavaScriptアダプターが必要か判断する
 - [x] 同期APIを維持したMotionアダプター契約をAccordionとDropdownで検証する
 - [x] AccordionとDropdownのMotionアダプター例を実ブラウザーで検証する

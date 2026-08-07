@@ -11,7 +11,8 @@
       <p><a href="./index.html">Examplesへ戻る</a></p>
       <h1>Motion adapter verification</h1>
       <p>
-        AccordionとDropdownへJavaScriptのMotionアダプターを渡し、同期APIを変更せずに動きを追加する検証ページです。
+        AccordionとDropdownのJavaScript
+        Motionアダプターと、CSS離散トランジションの適用範囲を比較する検証ページです。
       </p>
       <p id="module-status" role="status">ES Moduleを読み込んでいます。</p>
 
@@ -21,6 +22,10 @@
           <div>
             <dt>Web Animations API</dt>
             <dd id="web-animations-support">確認中</dd>
+          </div>
+          <div>
+            <dt><code>transition-behavior: allow-discrete</code></dt>
+            <dd id="discrete-support">確認中</dd>
           </div>
           <div>
             <dt><code>prefers-reduced-motion</code></dt>
@@ -94,9 +99,30 @@
         </div>
       </section>
 
+      <section aria-labelledby="discrete-heading" class="card" data-discrete-state="open">
+        <h2 id="discrete-heading">CSS discrete display probe</h2>
+        <p>
+          コンポーネント外の要素で<code>display</code>、透明度、位置のCSSトランジションを確認します。コアの<code>hidden</code>管理とは分離した比較用です。
+        </p>
+        <p>状態: <output id="discrete-status"></output></p>
+        <button
+          type="button"
+          id="discrete-toggle"
+          aria-controls="discrete-panel"
+          aria-expanded="true"
+        >
+          CSSパネルを切り替える
+        </button>
+        <div id="discrete-panel" data-discrete-panel>
+          <div class="discrete-surface">
+            <p>CSSが<code>display: none</code>へ切り替わる終了側も検証します。</p>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="log-heading" class="card" id="event-log">
         <h2 id="log-heading">イベントログ</h2>
-        <p>状態変更イベントとMotionアダプターのログを新しい順に表示します。</p>
+        <p>状態変更イベント、Motionアダプター、CSS discrete probeのログを新しい順に表示します。</p>
         <ol id="motion-log"></ol>
       </section>
     </main>

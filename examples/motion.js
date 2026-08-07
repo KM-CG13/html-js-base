@@ -4,6 +4,10 @@ const accordionRoot = document.querySelector('[data-hjb="accordion"]');
 const dropdownRoot = document.querySelector('[data-hjb="dropdown"]');
 const accordionStatus = document.querySelector("#accordion-status");
 const dropdownStatus = document.querySelector("#dropdown-status");
+const discreteRoot = document.querySelector("[data-discrete-state]");
+const discretePanel = document.querySelector("[data-discrete-panel]");
+const discreteStatus = document.querySelector("#discrete-status");
+const discreteToggle = document.querySelector("#discrete-toggle");
 const log = document.querySelector("#motion-log");
 const motionPreview = document.querySelector("#motion-preview");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -16,9 +20,16 @@ function renderEnvironment() {
   document.querySelector("#web-animations-support").textContent = supportText(
     typeof Element.prototype.animate === "function",
   );
+  document.querySelector("#discrete-support").textContent = supportText(
+    globalThis.CSS?.supports?.("transition-behavior", "allow-discrete") === true,
+  );
   document.querySelector("#reduced-motion-status").textContent = reducedMotion.matches
     ? "reduce（アニメーション停止）"
     : "no-preference";
+}
+
+function renderDiscreteState() {
+  discreteStatus.textContent = `${discreteRoot.dataset.discreteState} / display=${getComputedStyle(discretePanel).display}`;
 }
 
 function applyMotionPreview() {
@@ -208,5 +219,21 @@ renderEnvironment();
 renderStates();
 reducedMotion.addEventListener("change", renderEnvironment);
 motionPreview.addEventListener("change", applyMotionPreview);
+discreteToggle.addEventListener("click", () => {
+  const opening = discreteRoot.dataset.discreteState === "closed";
+  discreteRoot.dataset.discreteState = opening ? "open" : "closed";
+  discreteToggle.setAttribute("aria-expanded", String(opening));
+  renderDiscreteState();
+  appendLog(`css probe: ${opening ? "open" : "close"}`);
+});
+for (const type of ["transitionrun", "transitionend", "transitioncancel"]) {
+  discretePanel.addEventListener(type, (event) => {
+    const display = getComputedStyle(discretePanel).display;
+
+    renderDiscreteState();
+    appendLog(`css probe: ${type} (${event.propertyName}, display=${display})`);
+  });
+}
 applyMotionPreview();
+renderDiscreteState();
 document.querySelector("#module-status").textContent = "ES Moduleを読み込みました。";

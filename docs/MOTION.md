@@ -4,31 +4,41 @@
 
 html-js-baseはアニメーションエンジンや固定のCSSを配布しない。論理状態とARIA属性は同期的に更新し、任意指定のmotionがある場合だけ`hidden`と完了イベントを視覚処理の終了まで遅らせる。利用側は`data-hjb-{component}-state`を安定したCSSフックとして使用できる。
 
-Accordion、Dropdownは`motion`オプションを指定しない場合、閉じる時に`hidden`を即時反映する。Conditional Displayも常に同じ即時動作を行う。このため、通常の`height`や`opacity`のtransitionだけでは終了アニメーションを表示できない。`display`の離散トランジションに対応するブラウザーではCSSだけで段階的に強化でき、未対応環境ではアニメーションなしで正しい最終状態になる。
+Accordion、Dropdownは`motion`オプションを指定しない場合、閉じる時に`hidden`を即時反映する。Conditional Displayも常に同じ即時動作を行う。このため、通常の`height`や`opacity`のtransitionだけでは終了アニメーションを表示できない。退出動作を保証する場合はMotionアダプターを使用する。
+
+## CSS離散トランジション
+
+`transition-behavior: allow-discrete`は、利用側がCSSの`display`状態を直接切り替える要素ではprogressive enhancementとして利用できる。
 
 ```css
+[data-discrete-state="closed"] [data-discrete-panel] {
+  display: none;
+  opacity: 0;
+  translate: 0 -0.35rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  [data-hjb-dropdown-panel] {
+  [data-discrete-panel] {
     transition:
       opacity 160ms ease,
+      translate 160ms ease,
       display 160ms allow-discrete;
   }
 
-  [data-hjb-dropdown-state="closed"] [data-hjb-dropdown-panel] {
-    opacity: 0;
-  }
-
   @starting-style {
-    [data-hjb-dropdown-state="open"] [data-hjb-dropdown-panel] {
+    [data-discrete-state="open"] [data-discrete-panel] {
       opacity: 0;
+      translate: 0 -0.35rem;
     }
   }
 }
 ```
 
-この例は必須CSSではなく、対応ブラウザーでのprogressive enhancement用である。動きがなくても情報と操作を失わないことを前提とする。
+`/examples/motion.html`のCSS discrete probeでは、2026-08-07のCodex in-app browserで構文対応、閉じる開始時の`display=block`、終了時の`display=none`、再表示時のopacity／translate transitionを確認した。未対応環境や`prefers-reduced-motion`では、動きを省略して正しい最終状態へ切り替える。
 
-開発サーバーの`/examples/motion.html`では、Accordionの実寸heightアダプターとDropdownのopacity／translateアダプターを確認できる。ページ内にはWeb Animations APIの対応状況、現在の状態属性、コンポーネントイベントとアダプターのログを表示する。既定では`prefers-reduced-motion`を尊重し、開発者向けプレビューモードで動きの強制表示と停止を比較できる。
+このprobeはコアコンポーネントではなく、`hidden`を使わずに利用側が`display`を所有する比較用要素である。AccordionとDropdownはARIA、`inert`、`hidden`、完了イベントをコアで同期するため、CSS離散トランジションだけへ処理を委ねない。ブラウザー差を含めて退出完了を扱う場合はMotionアダプターを選ぶ。
+
+開発サーバーの`/examples/motion.html`では、Accordionの実寸heightアダプター、Dropdownのopacity／translateアダプター、CSS離散トランジションprobeを確認できる。ページ内にはWeb Animations APIと離散トランジションの対応状況、現在の状態属性、コンポーネントイベント、アダプター、CSS transitionのログを表示する。既定では`prefers-reduced-motion`を尊重し、開発者向けプレビューモードで動きの強制表示と停止を比較できる。
 
 ## Motionアダプター
 
