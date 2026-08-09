@@ -32,3 +32,5 @@ AccordionとDropdownの装飾は、公開済みの`data-hjb-*-state`を使用す
 このfixtureで新たなコアAPIは必要にならなかった。次の判断は、実際のサイトへ導入した時に上記の重複が再発するかを基準にする。
 
 コンポーネントをサイトへコピーして試す場合は[Parts catalog](./PARTS_CATALOG.md)を使用する。統合fixtureが複数UIの所有境界を確認するのに対し、パーツリストはコンポーネント単位の初期HTML、CSS、初期化コードと変更箇所を提供する。
+
+実サイトへ導入する際は[Integration pilot](./INTEGRATION_PILOT.md)の手順と[report template](./integration-reports/TEMPLATE.md)を使用する。サイト固有の情報を残さず、同じ論点が複数の導入先で再現するかを比較してからコアAPIの追加を判断する。

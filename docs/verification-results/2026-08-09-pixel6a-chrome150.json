@@ -1,5 +1,61 @@
 {
-  "automated": [],
+  "automated": [
+    {
+      "detail": "10インスタンス",
+      "name": "初期化",
+      "passed": true
+    },
+    {
+      "detail": "正常",
+      "name": "Accordion",
+      "passed": true
+    },
+    {
+      "detail": "selectedIndex=1",
+      "name": "Tabsキーボード",
+      "passed": true
+    },
+    {
+      "detail": "正常",
+      "name": "Modalとフォーカス復帰",
+      "passed": true
+    },
+    {
+      "detail": "正常",
+      "name": "DropdownとEsc",
+      "passed": true
+    },
+    {
+      "detail": "正常",
+      "name": "DrawerとScroll Lock",
+      "passed": true
+    },
+    {
+      "detail": "正常",
+      "name": "Toast",
+      "passed": true
+    },
+    {
+      "detail": "正常",
+      "name": "Form Validation",
+      "passed": true
+    },
+    {
+      "detail": "正常",
+      "name": "Password Toggle",
+      "passed": true
+    },
+    {
+      "detail": "正常",
+      "name": "Character Counter",
+      "passed": true
+    },
+    {
+      "detail": "正常",
+      "name": "Conditional Display",
+      "passed": true
+    }
+  ],
   "environment": {
     "devicePixelRatio": 2.625,
     "dynamicViewportUnits": true,
@@ -55,5 +111,5 @@
   ],
   "notes": "",
   "page": "http://192.168.10.107:5500/examples/verification.html",
-  "timestamp": "2026-08-09T03:51:52.882Z"
+  "timestamp": "2026-08-09T06:12:39.794Z"
 }
