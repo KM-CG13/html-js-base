@@ -117,7 +117,7 @@
 
 **目標:** 公開APIと品質基準を安定させる。
 
-- [ ] 対応ブラウザーでの実機確認を行う（Chromium、Windows Firefox、iPhone Safariを確認済み。macOS Safari、Androidなどは未検証）
+- [ ] 対応ブラウザーでの実機確認を行う（Chromium、Windows Firefox、iPhone Safari、Pixel 6aのAndroid Chromeで基本動作を確認済み。macOS Safari、Android 10下限などは未検証）
 - [x] キーボード操作の回帰テストを整備する
 - [x] アクセシビリティの自動検査と手動確認を行う（axe-core、キーボード、Windows Narratorを確認済み。ほかの支援技術はリリース検証表で未検証として管理）
 - [x] 破壊的変更と非推奨化のルールを文書化する
@@ -186,4 +186,4 @@
 
 ## 直近の作業
 
-M6のローカル監査と、Windows Firefox／Narrator、iPhone Safariの実機確認は完了。利用できないmacOS、Android、ほかの支援技術は[Release checklist](./docs/RELEASE_CHECKLIST.md)で未検証として管理する。npm公開は保留し、M7として統合fixtureで導入パターンを固めた後、`private: true`の開発版を実際のサイトへ導入しながらコアAPIとCSS連携を詰める。
+M6のローカル監査と、Windows Firefox／Narrator、iPhone Safari、Pixel 6a／Android Chromeの基本動作確認は完了。利用できないmacOS、Android 10下限、ほかの支援技術は[Release checklist](./docs/RELEASE_CHECKLIST.md)で未検証として管理する。npm公開は保留し、次はM7の残作業として`private: true`の開発版を実際のサイトへ導入し、AccordionとDropdownの状態属性、API上の重複や不足を実利用から記録する。

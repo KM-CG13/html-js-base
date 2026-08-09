@@ -10,7 +10,7 @@
 - キーボード回帰テスト用コマンド
 - 公開API、変更管理、セキュリティ、リリース検証資料
 - 実端末・支援技術の検証結果をJSON化するverification page
-- Windows Firefox／NarratorとiPhone Safariの実機検証記録
+- Windows Firefox／Narrator、iPhone Safari、Pixel 6a／Android Chromeの実機検証記録
 - npm公開メタデータ、公開前検証スクリプト、GitHub Actions CI
 - MIT License
 - CSS連携用のコンポーネント固有状態属性と共通の状態反映コア

@@ -11,13 +11,19 @@
 
 Windows NarratorはWindows 11組み込み版で、個別の製品バージョンを確認できなかったため、Microsoftの更新履歴に基づくリリース時期を記載した。Firefox記録のToastが自動で閉じないというメモは、検証ページが読み上げ確認用に`duration: 0`を指定しているため期待された動作である。
 
+## 2026-08-09
+
+| 環境                                                  | 自動検証 | 手動検証済み                          | 未検証                                                                                     | 記録                                               |
+| ----------------------------------------------------- | -------- | ------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| Pixel 6a／Android／Chrome（OS・ブラウザー版は未記録） | 未記録   | 全exampleページの主要な挙動、問題なし | TalkBack、個別の回転・ソフトウェアキーボード・文字拡大、Android 10下限、正式対象版との照合 | [実機報告](./2026-08-09-pixel6a-android-chrome.md) |
+
 ## 未検証環境
 
 - Chrome／Edgeの実ブラウザー
 - Firefoxの1つ前の安定版とESR
 - macOS SafariとVoiceOver
 - iOS 26系SafariとiOS VoiceOver
-- Android ChromeとTalkBack
+- Android Chromeの正式対象バージョン照合、Android 10下限、TalkBack
 - Firefox for AndroidとSamsung Internet
 - forced colors／Windows High Contrast
 

@@ -65,7 +65,9 @@
 
 2026年8月2日にWindows 11／Firefox 153／Windows Narratorで自動検証11/11、キーボード、読み上げ、フォーカス復帰、200%相当の拡大を確認した。同日、iPhone／iOS 18.7／Safari 26.5.2で自動検証11/11、タッチ、画面回転、ソフトウェアキーボード表示中の操作を確認した。生のJSONと詳細は[Verification results](./verification-results/README.md)へ保存している。
 
-macOS Safari、iOS VoiceOver、Android、NVDA、TalkBack、forced colorsは未検証であり、非対応または不具合確認済みという意味ではない。これらを未検証として明示したまま開発を継続し、正式な`1.0.0`宣言前に追加検証またはベストエフォート対象への変更を判断する。
+2026年8月9日にPixel 6a／Android Chromeで全exampleページとパーツリストの主要な挙動を確認し、問題は確認されなかった。OSとChromeのバージョン、およびverification pageのJSONは未記録のため、正式対象バージョンとの照合や個別検証の完了とは扱わない。
+
+macOS Safari、iOS VoiceOver、Android 10下限、NVDA、TalkBack、forced colorsは未検証であり、非対応または不具合確認済みという意味ではない。これらを未検証として明示したまま開発を継続し、正式な`1.0.0`宣言前に追加検証またはベストエフォート対象への変更を判断する。
 
 対象環境では[実端末検証ページ](../examples/verification.html)と[記録手順](./DEVICE_TESTING.md)を使用する。
 
