@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parts catalog | html-js-base</title>
+    <link rel="stylesheet" href="./catalog.css" />
+    <link rel="stylesheet" href="./snippets.css" />
+  </head>
+  <body>
+    <header class="catalog-header">
+      <p><a href="../index.html">Examplesへ戻る</a></p>
+      <p class="catalog-eyebrow">html-js-base</p>
+      <h1>Parts catalog</h1>
+      <p>
+        コピー可能な初期HTML、最小CSS、初期化コードと、挙動を変更するポイントをまとめています。プレビューのDOMは初期化されますが、コピー元の<code>template</code>は変更されません。
+      </p>
+      <p id="catalog-status" role="status">パーツを読み込んでいます。</p>
+    </header>
+
+    <div class="catalog-layout">
+      <aside class="catalog-sidebar">
+        <label for="parts-filter">パーツを絞り込む</label>
+        <input id="parts-filter" type="search" placeholder="例: フォーム、overlay" />
+        <nav aria-label="パーツ一覧">
+          <ul id="parts-navigation"></ul>
+        </nav>
+      </aside>
+
+      <main id="parts-catalog"></main>
+    </div>
+
+    <template data-part-template="accordion">
+      <div data-hjb="accordion" data-hjb-accordion-multiple="false">
+        <section data-hjb-accordion-item>
+          <h3>
+            <button type="button" data-hjb-accordion-trigger aria-expanded="true">
+              配送には何日かかりますか？
+            </button>
+          </h3>
+          <div data-hjb-accordion-panel>
+            <div class="part-accordion-surface">通常は注文から2〜3営業日で発送します。</div>
+          </div>
+        </section>
+        <section data-hjb-accordion-item>
+          <h3>
+            <button type="button" data-hjb-accordion-trigger aria-expanded="false">
+              返品できますか？
+            </button>
+          </h3>
+          <div data-hjb-accordion-panel>
+            <div class="part-accordion-surface">未使用の商品は到着後14日以内に返品できます。</div>
+          </div>
+        </section>
+      </div>
+    </template>
+
+    <template data-part-template="tabs">
+      <div data-hjb="tabs">
+        <div data-hjb-tabs-list aria-label="商品情報">
+          <button type="button" data-hjb-tabs-tab aria-selected="true">概要</button>
+          <button type="button" data-hjb-tabs-tab aria-selected="false">仕様</button>
+        </div>
+        <div data-hjb-tabs-panel>
+          <p>通常のHTMLへタブ操作を追加します。</p>
+        </div>
+        <div data-hjb-tabs-panel>
+          <p>矢印キー、Home、Endでタブを移動できます。</p>
+        </div>
+      </div>
+    </template>
+
+    <template data-part-template="modal">
+      <button type="button" data-modal-open>確認Modalを開く</button>
+      <dialog data-hjb="modal">
+        <h3 data-hjb-modal-title>変更内容の確認</h3>
+        <p>この操作を続けてもよろしいですか？</p>
+        <button type="button" value="cancel" data-hjb-modal-close>キャンセル</button>
+      </dialog>
+    </template>
+
+    <template data-part-template="dropdown">
+      <div data-hjb="dropdown">
+        <button type="button" data-hjb-dropdown-trigger aria-expanded="false">操作を開く</button>
+        <div data-hjb-dropdown-panel>
+          <div class="part-dropdown-surface">
+            <a href="#parts-dropdown">詳細を見る</a>
+            <button type="button" data-hjb-dropdown-close>閉じる</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template data-part-template="drawer">
+      <button type="button" data-drawer-open>メニューを開く</button>
+      <dialog data-hjb="drawer">
+        <div class="part-drawer-surface">
+          <h3 data-hjb-drawer-title>サイトメニュー</h3>
+          <nav aria-label="Drawer内ナビゲーション">
+            <a href="#parts-drawer">ホーム</a>
+            <a href="#parts-drawer">設定</a>
+          </nav>
+          <button type="button" data-hjb-drawer-close>閉じる</button>
+        </div>
+      </dialog>
+    </template>
+
+    <template data-part-template="toast">
+      <button type="button" data-toast-show>保存通知を表示</button>
+      <div
+        data-hjb="toast-region"
+        data-hjb-toast-dismiss-label="通知を閉じる"
+        data-hjb-toast-duration="0"
+      ></div>
+    </template>
+
+    <template data-part-template="form-validation">
+      <form
+        action="./"
+        method="post"
+        data-hjb="form-validation"
+        data-hjb-form-validation-invalid-message="{count}件の入力を確認してください"
+      >
+        <div data-hjb-form-summary hidden>
+          <p>入力エラーがあります。</p>
+          <ul data-hjb-form-summary-list></ul>
+        </div>
+        <p data-hjb-form-status></p>
+        <label for="parts-email">メールアドレス</label>
+        <input id="parts-email" name="email" type="email" required />
+        <p data-hjb-form-error-for="parts-email" hidden></p>
+        <button type="submit">送信する</button>
+      </form>
+    </template>
+
+    <template data-part-template="password-toggle">
+      <div
+        data-hjb="password-toggle"
+        data-hjb-password-toggle-show-label="パスワードを表示"
+        data-hjb-password-toggle-hide-label="パスワードを隠す"
+      >
+        <label for="parts-password">パスワード</label>
+        <input id="parts-password" name="password" type="password" data-hjb-password-input />
+        <button type="button" data-hjb-password-toggle-control>
+          <span data-hjb-password-toggle-label>パスワードを表示</span>
+        </button>
+      </div>
+    </template>
+
+    <template data-part-template="character-counter">
+      <div data-hjb="character-counter" data-hjb-character-counter-template="残り{remaining}文字">
+        <label for="parts-message">メッセージ</label>
+        <textarea id="parts-message" maxlength="80" data-hjb-character-counter-input></textarea>
+        <span data-hjb-character-counter-output></span>
+      </div>
+    </template>
+
+    <template data-part-template="conditional-display">
+      <div data-hjb="conditional-display">
+        <label>
+          <input type="checkbox" data-hjb-conditional-display-control />
+          会社情報を入力する
+        </label>
+        <div data-hjb-conditional-display-panel>
+          <label for="parts-company">会社名</label>
+          <input id="parts-company" name="company" required />
+        </div>
+      </div>
+    </template>
+
+    <script type="module" src="./catalog.js"></script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Site integration fixture | html-js-base</title>
+    <link rel="stylesheet" href="./integration.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-logo" href="./integration.html">Example Portal</a>
+      <nav aria-label="主要ナビゲーション" class="desktop-navigation">
+        <a aria-current="page" href="#dashboard">ダッシュボード</a>
+        <a href="#settings">設定</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="site-menu-open" type="button">メニュー</button>
+        <div data-hjb="dropdown">
+          <button type="button" data-hjb-dropdown-trigger aria-expanded="false">アカウント</button>
+          <div data-hjb-dropdown-panel>
+            <div class="account-menu" data-integration-dropdown-surface>
+              <a href="#profile">プロフィール</a>
+              <button type="button" data-hjb-dropdown-close>閉じる</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <dialog data-hjb="drawer">
+      <div class="drawer-content">
+        <div class="drawer-heading">
+          <h2 data-hjb-drawer-title>サイトメニュー</h2>
+          <button type="button" data-hjb-drawer-close>閉じる</button>
+        </div>
+        <nav aria-label="モバイルナビゲーション">
+          <a href="#dashboard">ダッシュボード</a>
+          <a href="#settings">設定</a>
+          <a href="#support">サポート</a>
+        </nav>
+      </div>
+    </dialog>
+
+    <main id="dashboard">
+      <p><a href="./index.html">Examplesへ戻る</a></p>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Integration fixture</p>
+          <h1>サイト統合時のUI構成</h1>
+        </div>
+        <output id="integration-status" role="status">ES Moduleを読み込んでいます。</output>
+      </div>
+
+      <div data-hjb="tabs" id="settings">
+        <div data-hjb-tabs-list aria-label="ポータル設定">
+          <button type="button" data-hjb-tabs-tab aria-selected="true">利用状況</button>
+          <button type="button" data-hjb-tabs-tab aria-selected="false">通知設定</button>
+        </div>
+
+        <section data-hjb-tabs-panel>
+          <h2>利用状況</h2>
+          <div class="metric-grid">
+            <article><strong>24</strong><span>公開ページ</span></article>
+            <article><strong>8</strong><span>編集中</span></article>
+            <article><strong>3</strong><span>確認待ち</span></article>
+          </div>
+
+          <div data-hjb="accordion" data-hjb-accordion-multiple="true" id="support">
+            <section data-hjb-accordion-item>
+              <h3>
+                <button type="button" data-hjb-accordion-trigger aria-expanded="true">
+                  更新内容の確認方法
+                  <span aria-hidden="true" data-integration-accordion-icon></span>
+                </button>
+              </h3>
+              <div data-hjb-accordion-panel>
+                <div class="accordion-surface">
+                  <p>公開前の確認環境で、担当者と更新内容を共有します。</p>
+                </div>
+              </div>
+            </section>
+            <section data-hjb-accordion-item>
+              <h3>
+                <button type="button" data-hjb-accordion-trigger aria-expanded="false">
+                  通知先の変更方法
+                  <span aria-hidden="true" data-integration-accordion-icon></span>
+                </button>
+              </h3>
+              <div data-hjb-accordion-panel>
+                <div class="accordion-surface">
+                  <p>通知設定タブからメール通知と担当者情報を変更できます。</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section data-hjb-tabs-panel>
+          <h2>通知設定</h2>
+          <form id="integration-form">
+            <div data-hjb="conditional-display">
+              <label class="checkbox-row">
+                <input type="checkbox" data-hjb-conditional-display-control />
+                公開完了をメールで通知する
+              </label>
+              <div data-hjb-conditional-display-panel>
+                <label>
+                  通知先メールアドレス
+                  <input name="notification-email" type="email" value="editor@example.com" />
+                </label>
+              </div>
+            </div>
+            <button type="submit">設定を保存</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <div data-hjb="toast-region" data-hjb-toast-dismiss-label="通知を閉じる"></div>
+    <script type="module" src="./integration.js"></script>
+  </body>
+</html>

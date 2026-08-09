@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>html-js-base compatibility verification</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+
+      body {
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 1rem;
+        line-height: 1.6;
+      }
+
+      section {
+        margin-block: 2rem;
+        padding: 1rem;
+        border: 1px solid currentColor;
+      }
+
+      button,
+      input,
+      textarea {
+        padding: 0.6rem;
+        font: inherit;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 3px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 0.5rem;
+        border: 1px solid currentColor;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      [data-result="pass"] {
+        color: #18723c;
+        font-weight: 700;
+      }
+
+      [data-result="fail"] {
+        color: #b42318;
+        font-weight: 700;
+      }
+
+      [data-hjb-tabs-list] {
+        display: flex;
+        gap: 0.25rem;
+      }
+
+      [data-hjb="dropdown"] {
+        position: relative;
+      }
+
+      [data-hjb-dropdown-panel] {
+        position: absolute;
+        z-index: 1;
+        padding: 0.5rem;
+        border: 1px solid currentColor;
+        background: Canvas;
+      }
+
+      dialog::backdrop {
+        background: rgb(0 0 0 / 50%);
+      }
+
+      dialog[data-hjb="drawer"] {
+        width: min(24rem, 100%);
+        height: 100dvh;
+        max-height: none;
+        margin: 0 0 0 auto;
+      }
+
+      [data-hjb="toast-region"] {
+        position: fixed;
+        z-index: 10;
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.75rem;
+        background: Canvas;
+      }
+
+      .manual-list {
+        display: grid;
+        gap: 0.75rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .manual-list label {
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+
+      #verification-report,
+      #verification-notes {
+        box-sizing: border-box;
+        width: 100%;
+      }
+
+      .fixture-grid {
+        display: grid;
+        gap: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>互換性・実端末検証</h1>
+      <p>
+        このページは結果を外部送信しません。対象ブラウザーまたは端末で開き、自動検証と手動確認を行ってJSONを保存してください。
+      </p>
+
+      <section aria-labelledby="environment-heading">
+        <h2 id="environment-heading">環境</h2>
+        <dl id="environment-details"></dl>
+      </section>
+
+      <section aria-labelledby="automated-heading">
+        <h2 id="automated-heading">ブラウザー内自動検証</h2>
+        <button type="button" id="run-verification">自動検証を実行</button>
+        <p id="verification-summary" aria-live="polite"></p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">項目</th>
+              <th scope="col">結果</th>
+              <th scope="col">詳細</th>
+            </tr>
+          </thead>
+          <tbody id="verification-results"></tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="manual-heading">
+        <h2 id="manual-heading">手動確認</h2>
+        <p>支援技術を実際に有効化し、確認できた項目だけをチェックしてください。</p>
+        <ul class="manual-list" id="manual-checks">
+          <li>
+            <label
+              ><input
+                type="checkbox"
+              />キーボードだけで全操作へ到達でき、フォーカス表示を追える</label
+            >
+          </li>
+          <li>
+            <label
+              ><input
+                type="checkbox"
+              />スクリーンリーダーがAccordionとTabsの名前・選択・展開状態を通知する</label
+            >
+          </li>
+          <li>
+            <label
+              ><input
+                type="checkbox"
+              />Modal／Drawerを開いた時に内部へ移動し、閉じた後に呼び出し元へ戻る</label
+            >
+          </li>
+          <li>
+            <label><input type="checkbox" />Toast「検証通知」が一度だけ読み上げられる</label>
+          </li>
+          <li>
+            <label
+              ><input type="checkbox" />フォームエラー件数と対象項目のエラーが読み上げられる</label
+            >
+          </li>
+          <li>
+            <label
+              ><input
+                type="checkbox"
+              />タッチ操作でDropdownの内外、Modal／Drawer、フォームを操作できる</label
+            >
+          </li>
+          <li>
+            <label><input type="checkbox" />画面回転後も開いているUIとフォーカスが破綻しない</label>
+          </li>
+          <li>
+            <label
+              ><input
+                type="checkbox"
+              />ソフトウェアキーボード表示中も入力欄、Modal／Drawer、閉じる操作が見える</label
+            >
+          </li>
+          <li>
+            <label><input type="checkbox" />200%相当の拡大や文字拡大で情報・操作が失われない</label>
+          </li>
+          <li>
+            <label
+              ><input type="checkbox" />forced colors／High
+              Contrastでも状態とフォーカスを識別できる</label
+            >
+          </li>
+        </ul>
+        <label for="verification-notes">端末名、支援技術、問題、補足</label>
+        <textarea id="verification-notes" rows="5"></textarea>
+      </section>
+
+      <section aria-labelledby="report-heading">
+        <h2 id="report-heading">検証記録</h2>
+        <button type="button" id="copy-report">JSONをコピー</button>
+        <textarea id="verification-report" rows="18" readonly></textarea>
+      </section>
+
+      <section id="component-fixture" aria-labelledby="fixture-heading">
+        <h2 id="fixture-heading">操作fixture</h2>
+        <div class="fixture-grid">
+          <div data-hjb="accordion">
+            <section data-hjb-accordion-item>
+              <h3><button data-hjb-accordion-trigger aria-expanded="true">Accordion 1</button></h3>
+              <div data-hjb-accordion-panel>Accordion panel 1</div>
+            </section>
+            <section data-hjb-accordion-item>
+              <h3><button data-hjb-accordion-trigger aria-expanded="false">Accordion 2</button></h3>
+              <div data-hjb-accordion-panel>Accordion panel 2</div>
+            </section>
+          </div>
+
+          <div data-hjb="tabs">
+            <div data-hjb-tabs-list aria-label="Verification tabs">
+              <button data-hjb-tabs-tab aria-selected="true">Tab 1</button>
+              <button data-hjb-tabs-tab>Tab 2</button>
+            </div>
+            <div data-hjb-tabs-panel>Tab panel 1</div>
+            <div data-hjb-tabs-panel>Tab panel 2</div>
+          </div>
+
+          <div>
+            <button type="button" id="verification-modal-open">Modalを開く</button>
+            <dialog data-hjb="modal">
+              <h3 data-hjb-modal-title>Verification Modal</h3>
+              <input aria-label="Modal input" />
+              <button data-hjb-modal-close>Modalを閉じる</button>
+            </dialog>
+          </div>
+
+          <div data-hjb="dropdown">
+            <button data-hjb-dropdown-trigger aria-expanded="false">Dropdownを開く</button>
+            <div data-hjb-dropdown-panel>
+              <button data-hjb-dropdown-close>Dropdownを閉じる</button>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" id="verification-drawer-open">Drawerを開く</button>
+            <dialog data-hjb="drawer">
+              <h3 data-hjb-drawer-title>Verification Drawer</h3>
+              <input aria-label="Drawer input" />
+              <button data-hjb-drawer-close>Drawerを閉じる</button>
+            </dialog>
+          </div>
+
+          <div>
+            <button type="button" id="verification-toast-show">Toastを表示</button>
+            <div data-hjb="toast-region" data-hjb-toast-duration="0"></div>
+          </div>
+
+          <form
+            data-hjb="form-validation"
+            data-hjb-form-validation-invalid-message="{count}件のエラー"
+          >
+            <p data-hjb-form-status></p>
+            <label for="verification-email">メール</label>
+            <input id="verification-email" name="email" type="email" required />
+            <p data-hjb-form-error-for="verification-email" hidden></p>
+
+            <div
+              data-hjb="password-toggle"
+              data-hjb-password-toggle-show-label="表示"
+              data-hjb-password-toggle-hide-label="非表示"
+            >
+              <label for="verification-password">パスワード</label>
+              <input id="verification-password" type="password" data-hjb-password-input />
+              <button data-hjb-password-toggle-control>表示</button>
+            </div>
+
+            <div
+              data-hjb="character-counter"
+              data-hjb-character-counter-template="{count}/{maximum}"
+            >
+              <label for="verification-message">メッセージ</label>
+              <textarea
+                id="verification-message"
+                maxlength="20"
+                data-hjb-character-counter-input
+              ></textarea>
+              <span data-hjb-character-counter-output></span>
+            </div>
+
+            <div data-hjb="conditional-display">
+              <label
+                ><input type="checkbox" data-hjb-conditional-display-control />追加項目を表示</label
+              >
+              <div data-hjb-conditional-display-panel>
+                <label for="verification-extra">追加項目</label>
+                <input id="verification-extra" />
+              </div>
+            </div>
+
+            <button type="submit">検証送信</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./verification.js"></script>
+  </body>
+</html>

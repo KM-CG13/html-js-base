@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion adapter verification | html-js-base</title>
+    <link rel="stylesheet" href="./motion.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="./index.html">Examplesへ戻る</a></p>
+      <h1>Motion adapter verification</h1>
+      <p>
+        AccordionとDropdownのJavaScript
+        Motionアダプターと、CSS離散トランジションの適用範囲を比較する検証ページです。
+      </p>
+      <p id="module-status" role="status">ES Moduleを読み込んでいます。</p>
+
+      <section aria-labelledby="support-heading" class="card">
+        <h2 id="support-heading">環境</h2>
+        <dl class="support-list">
+          <div>
+            <dt>Web Animations API</dt>
+            <dd id="web-animations-support">確認中</dd>
+          </div>
+          <div>
+            <dt><code>transition-behavior: allow-discrete</code></dt>
+            <dd id="discrete-support">確認中</dd>
+          </div>
+          <div>
+            <dt><code>prefers-reduced-motion</code></dt>
+            <dd id="reduced-motion-status">確認中</dd>
+          </div>
+        </dl>
+        <label for="motion-preview">プレビューモード</label>
+        <select id="motion-preview">
+          <option value="system">システム設定を使用</option>
+          <option value="force">動きを強制（検証専用）</option>
+          <option value="reduce">動きを停止</option>
+        </select>
+      </section>
+
+      <section aria-labelledby="accordion-heading" class="card">
+        <h2 id="accordion-heading">Accordion slide</h2>
+        <p>
+          パネルの実寸をWeb Animations
+          APIで<code>0px</code>との間に変化させ、slideUp完了後に<code>hidden</code>を設定します。
+        </p>
+        <p>状態: <output id="accordion-status"></output></p>
+
+        <div data-hjb="accordion" data-hjb-accordion-multiple="true">
+          <section data-hjb-accordion-item>
+            <h3>
+              <button type="button" data-hjb-accordion-trigger aria-expanded="true">
+                開いている項目
+                <span data-motion-accordion-icon aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div data-hjb-accordion-panel>
+              <div class="accordion-content">
+                <p>開閉時に高さと透明度が変化します。</p>
+                <a href="#event-log">イベントログへ移動</a>
+              </div>
+            </div>
+          </section>
+
+          <section data-hjb-accordion-item>
+            <h3>
+              <button type="button" data-hjb-accordion-trigger aria-expanded="false">
+                閉じている項目
+                <span data-motion-accordion-icon aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div data-hjb-accordion-panel hidden>
+              <div class="accordion-content">
+                <p>初期HTMLでも閉じた状態にして、読み込み時の表示変化を避けています。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section aria-labelledby="dropdown-heading" class="card dropdown-card">
+        <h2 id="dropdown-heading">Dropdown fade</h2>
+        <p>
+          Web Animations
+          APIで透明度と位置を変化させ、終了後の<code>hidden</code>はMotionコアへ委ねます。
+        </p>
+        <p>状態: <output id="dropdown-status"></output></p>
+
+        <div data-hjb="dropdown">
+          <button type="button" data-hjb-dropdown-trigger aria-expanded="false">操作を開く</button>
+          <div data-hjb-dropdown-panel hidden>
+            <div data-motion-dropdown-surface>
+              <a href="#event-log">ログを見る</a>
+              <button type="button" data-hjb-dropdown-close>閉じる</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="discrete-heading" class="card" data-discrete-state="open">
+        <h2 id="discrete-heading">CSS discrete display probe</h2>
+        <p>
+          コンポーネント外の要素で<code>display</code>、透明度、位置のCSSトランジションを確認します。コアの<code>hidden</code>管理とは分離した比較用です。
+        </p>
+        <p>状態: <output id="discrete-status"></output></p>
+        <button
+          type="button"
+          id="discrete-toggle"
+          aria-controls="discrete-panel"
+          aria-expanded="true"
+        >
+          CSSパネルを切り替える
+        </button>
+        <div id="discrete-panel" data-discrete-panel>
+          <div class="discrete-surface">
+            <p>CSSが<code>display: none</code>へ切り替わる終了側も検証します。</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="log-heading" class="card" id="event-log">
+        <h2 id="log-heading">イベントログ</h2>
+        <p>状態変更イベント、Motionアダプター、CSS discrete probeのログを新しい順に表示します。</p>
+        <ol id="motion-log"></ol>
+      </section>
+    </main>
+
+    <script type="module" src="./motion.js"></script>
+  </body>
+</html>

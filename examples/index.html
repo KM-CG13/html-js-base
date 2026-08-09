@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>html-js-base examples</title>
+    <style>
+      body {
+        box-sizing: border-box;
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        color: #172033;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      button {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #9aa4b5;
+        background: #f7f8fa;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      [data-hjb-accordion-panel] {
+        padding: 0.75rem;
+        border: 1px solid #d7dce3;
+        border-top: 0;
+      }
+
+      [data-hjb-tabs-list] {
+        display: flex;
+        gap: 0.25rem;
+        border-bottom: 1px solid #9aa4b5;
+      }
+
+      [data-hjb-tabs-tab] {
+        width: auto;
+      }
+
+      [data-hjb-tabs-tab][aria-selected="true"] {
+        border-bottom-color: #2d63d3;
+        background: #eaf0ff;
+      }
+
+      [data-hjb-tabs-panel] {
+        padding: 1rem;
+      }
+
+      dialog {
+        max-width: min(32rem, calc(100% - 2rem));
+        border: 1px solid #9aa4b5;
+        border-radius: 0.5rem;
+      }
+
+      dialog::backdrop {
+        background: rgb(23 32 51 / 55%);
+      }
+
+      [data-hjb="dropdown"] {
+        position: relative;
+      }
+
+      [data-hjb-dropdown-panel] {
+        position: absolute;
+        z-index: 1;
+        min-width: 12rem;
+        padding: 0.5rem;
+        border: 1px solid #9aa4b5;
+        background: white;
+        box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 18%);
+      }
+
+      dialog[data-hjb="drawer"] {
+        width: min(24rem, calc(100% - 2rem));
+        height: 100dvh;
+        max-height: none;
+        margin: 0 0 0 auto;
+        border-radius: 0;
+      }
+
+      [data-hjb="toast-region"] {
+        position: fixed;
+        z-index: 10;
+        right: 1rem;
+        bottom: 1rem;
+        display: grid;
+        width: min(22rem, calc(100% - 2rem));
+        gap: 0.5rem;
+      }
+
+      [data-hjb-toast] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.75rem;
+        border: 1px solid #9aa4b5;
+        background: white;
+        box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 18%);
+      }
+
+      [data-hjb-toast-tone="success"] {
+        border-color: #26834a;
+      }
+
+      [data-hjb-toast-dismiss] {
+        width: auto;
+      }
+
+      form[data-hjb="form-validation"] {
+        display: grid;
+        gap: 1rem;
+      }
+
+      form[data-hjb="form-validation"] input,
+      form[data-hjb="form-validation"] select,
+      form[data-hjb="form-validation"] textarea {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.65rem;
+        border: 1px solid #9aa4b5;
+        font: inherit;
+      }
+
+      form[data-hjb="form-validation"] [aria-invalid="true"] {
+        border-color: #b42318;
+      }
+
+      [data-hjb-form-error-for] {
+        margin: 0.25rem 0 0;
+        color: #b42318;
+      }
+
+      [data-hjb-form-summary] {
+        padding: 0.75rem;
+        border: 2px solid #b42318;
+      }
+
+      [data-hjb="password-toggle"] button,
+      form[data-hjb="form-validation"] [type="reset"],
+      form[data-hjb="form-validation"] [type="submit"] {
+        width: auto;
+      }
+
+      [data-hjb="conditional-display"] {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      [data-hjb="conditional-display"] > label {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      [data-hjb="conditional-display"] > label input {
+        width: auto;
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>html-js-base examples</h1>
+      <p id="module-status">ES Moduleを読み込んでいます。</p>
+      <p><a href="./parts/">コピー用パーツリスト</a></p>
+      <p><a href="./integration.html">サイト統合検証ページ</a></p>
+      <p><a href="./motion.html">Motionアダプター検証ページ</a></p>
+
+      <h2>Accordion</h2>
+      <div data-hjb="accordion">
+        <section data-hjb-accordion-item>
+          <h3>
+            <button type="button" data-hjb-accordion-trigger aria-expanded="true">
+              このライブラリに依存関係はありますか？
+            </button>
+          </h3>
+          <div data-hjb-accordion-panel>
+            <p>ブラウザで実行するモジュールには、ランタイム依存関係を持たせません。</p>
+          </div>
+        </section>
+
+        <section data-hjb-accordion-item>
+          <h3>
+            <button type="button" data-hjb-accordion-trigger aria-expanded="false">
+              JavaScriptが無効な場合はどうなりますか？
+            </button>
+          </h3>
+          <div data-hjb-accordion-panel>
+            <p>HTML本来の情報を可能な限り維持する方針です。</p>
+          </div>
+        </section>
+      </div>
+
+      <h2>Tabs</h2>
+      <div data-hjb="tabs">
+        <div data-hjb-tabs-list aria-label="サンプル情報">
+          <button type="button" data-hjb-tabs-tab aria-selected="true">概要</button>
+          <button type="button" data-hjb-tabs-tab aria-selected="false">操作</button>
+        </div>
+        <div data-hjb-tabs-panel>
+          <p>既存のHTMLへタブの振る舞いを追加します。</p>
+        </div>
+        <div data-hjb-tabs-panel>
+          <p>左右の矢印キー、Home、Endでも移動できます。</p>
+        </div>
+      </div>
+
+      <h2>Modal</h2>
+      <button type="button" id="open-modal">Modalを開く</button>
+      <dialog data-hjb="modal">
+        <h3 data-hjb-modal-title>サンプルModal</h3>
+        <p>Escキー、ダイアログ外のクリック、閉じるボタンで閉じられます。</p>
+        <button type="button" value="closed" data-hjb-modal-close>閉じる</button>
+      </dialog>
+
+      <h2>Dropdown</h2>
+      <div data-hjb="dropdown">
+        <button type="button" data-hjb-dropdown-trigger aria-expanded="false">操作を開く</button>
+        <div data-hjb-dropdown-panel>
+          <a href="#">設定を表示</a>
+          <button type="button" data-hjb-dropdown-close>閉じる</button>
+        </div>
+      </div>
+
+      <h2>Drawer</h2>
+      <button type="button" id="open-drawer">Drawerを開く</button>
+      <dialog data-hjb="drawer">
+        <h3 data-hjb-drawer-title>サンプルDrawer</h3>
+        <nav aria-label="Drawer内ナビゲーション">
+          <a href="#">ホーム</a>
+          <a href="#">設定</a>
+        </nav>
+        <button type="button" data-hjb-drawer-close>閉じる</button>
+      </dialog>
+
+      <h2>Toast</h2>
+      <button type="button" id="show-toast">通知を表示</button>
+      <div data-hjb="toast-region" data-hjb-toast-dismiss-label="通知を閉じる"></div>
+
+      <h2>Form</h2>
+      <form
+        action="./"
+        method="get"
+        data-hjb="form-validation"
+        data-hjb-form-validation-invalid-message="{count}件の入力を確認してください"
+      >
+        <div data-hjb-form-summary hidden>
+          <strong>入力内容を確認してください。</strong>
+          <ul data-hjb-form-summary-list></ul>
+        </div>
+        <p data-hjb-form-status></p>
+
+        <div>
+          <label for="sample-email">メールアドレス</label>
+          <input
+            id="sample-email"
+            name="email"
+            type="email"
+            value="used@example.com"
+            required
+            aria-invalid="true"
+          />
+          <p data-hjb-form-error-for="sample-email">
+            サーバー側の検証例：このメールアドレスは既に登録されています。
+          </p>
+        </div>
+
+        <div
+          data-hjb="password-toggle"
+          data-hjb-password-toggle-show-label="パスワードを表示"
+          data-hjb-password-toggle-hide-label="パスワードを隠す"
+        >
+          <label for="sample-password">パスワード</label>
+          <input
+            id="sample-password"
+            name="password"
+            type="password"
+            required
+            minlength="8"
+            data-hjb-password-input
+          />
+          <button type="button" data-hjb-password-toggle-control>
+            <span data-hjb-password-toggle-label>パスワードを表示</span>
+          </button>
+          <p data-hjb-form-error-for="sample-password" hidden></p>
+        </div>
+
+        <div
+          data-hjb="character-counter"
+          data-hjb-character-counter-template="{count}/{maximum}文字（残り{remaining}文字）"
+        >
+          <label for="sample-message">メッセージ</label>
+          <textarea
+            id="sample-message"
+            name="message"
+            maxlength="80"
+            rows="3"
+            data-hjb-character-counter-input
+          ></textarea>
+          <span data-hjb-character-counter-output></span>
+        </div>
+
+        <div data-hjb="conditional-display">
+          <label>
+            <input type="checkbox" data-hjb-conditional-display-control />
+            会社情報を入力する
+          </label>
+          <div data-hjb-conditional-display-panel>
+            <label for="sample-company">会社名</label>
+            <input id="sample-company" name="company" required />
+            <p data-hjb-form-error-for="sample-company" hidden></p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="reset">リセット</button>
+          <button type="submit" name="action" value="save">送信する</button>
+        </div>
+      </form>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
