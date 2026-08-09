@@ -18,6 +18,8 @@ npm run dev
 
 保存済みの結果と未検証範囲は[Verification results](./verification-results/README.md)で管理する。
 
+Android版Chromeの縮小User-Agentに表示される`Android 10; K`は、実際のOSバージョンや端末モデルを表さない。Androidの対象バージョンを検証する場合は、端末の設定画面で実OSバージョンを確認してメモへ記載する。
+
 ## iOS and Android on a trusted local network
 
 開発PCと端末を同じ信頼済みLANへ接続し、必要な時間だけ次を起動する。

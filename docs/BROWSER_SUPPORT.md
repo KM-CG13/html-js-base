@@ -65,7 +65,7 @@
 
 2026年8月2日にWindows 11／Firefox 153／Windows Narratorで自動検証11/11、キーボード、読み上げ、フォーカス復帰、200%相当の拡大を確認した。同日、iPhone／iOS 18.7／Safari 26.5.2で自動検証11/11、タッチ、画面回転、ソフトウェアキーボード表示中の操作を確認した。生のJSONと詳細は[Verification results](./verification-results/README.md)へ保存している。
 
-2026年8月9日にPixel 6a／Android Chromeで全exampleページとパーツリストの主要な挙動を確認し、問題は確認されなかった。OSとChromeのバージョン、およびverification pageのJSONは未記録のため、正式対象バージョンとの照合や個別検証の完了とは扱わない。
+2026年8月9日にPixel 6a／Android Chrome 150で全exampleページとパーツリストの主要な挙動に加え、タッチ、画面回転、ソフトウェアキーボード表示中の操作を確認し、問題は確認されなかった。verification pageのJSONは保存済みだが、自動検証は未実行である。縮小User-Agentの`Android 10; K`から実OSバージョンは判定できないため、Android 10下限または最新Androidの検証完了とは扱わない。
 
 macOS Safari、iOS VoiceOver、Android 10下限、NVDA、TalkBack、forced colorsは未検証であり、非対応または不具合確認済みという意味ではない。これらを未検証として明示したまま開発を継続し、正式な`1.0.0`宣言前に追加検証またはベストエフォート対象への変更を判断する。
 
@@ -78,6 +78,7 @@ macOS Safari、iOS VoiceOver、Android 10下限、NVDA、TalkBack、forced color
 ## 参考資料
 
 - [Google Chrome: Androidでのシステム要件](https://support.google.com/chrome/answer/95346)
+- [Chromium: User-Agent Reduction](https://www.chromium.org/updates/ua-reduction/)
 - [Apple security releases](https://support.apple.com/100100)
 - [Safari release notes](https://developer.apple.com/documentation/safari-release-notes)
 - [Firefox for Androidの対応環境](https://support.mozilla.org/kb/will-firefox-work-my-mobile-device)

@@ -6,7 +6,7 @@
 
 ## Current verification evidence
 
-2026年8月9日時点の[保存済み検証結果](./verification-results/README.md)では、Windows 11／Firefox 153／Windows Narrator、iPhone／iOS 18.7／Safari 26.5.2に加え、Pixel 6a／Android Chromeで全exampleページの基本動作を確認済み。Pixel 6aのOS・ブラウザーバージョンとverification pageのJSONは未記録である。チェックされていない対象は不合格ではなく未検証として扱い、`1.0.0`の正式サポート宣言前に残件を判断する。
+2026年8月9日時点の[保存済み検証結果](./verification-results/README.md)では、Windows 11／Firefox 153／Windows Narrator、iPhone／iOS 18.7／Safari 26.5.2に加え、Pixel 6a／Android Chrome 150で全exampleページの基本動作、タッチ、回転、ソフトウェアキーボードを確認済み。Pixel 6aの実OSバージョンは未記録で、自動検証は未実行である。チェックされていない対象は不合格ではなく未検証として扱い、`1.0.0`の正式サポート宣言前に残件を判断する。
 
 ## Automated
 
@@ -33,7 +33,7 @@
 - [ ] iOS／iPadOS 18系の最新Safari（iPhone／iOS 18.7／Safari 26.5.2の基本操作済み。VoiceOverと拡大は未検証）
 - [ ] 最新Androidの最新Chrome
 - [ ] Android 10の最新Chrome
-- [x] Pixel 6a／Android Chromeで全exampleページの基本操作を確認する（2026-08-09、OS・Chromeバージョン未記録）
+- [x] Pixel 6a／Android Chrome 150で全exampleページの基本操作を確認する（2026-08-09、実OSバージョン未記録、自動検証未実行）
 - [ ] ベストエフォート対象のFirefox for Android／Samsung Internet
 
 縦横回転、200%相当の文字拡大、ソフトウェアキーボード表示中のModal／Drawer、背景スクロール、タップ外閉じ、Toast、フォーム送信を確認する。
@@ -54,7 +54,7 @@
 
 - [x] 全export、属性、イベントを[Public surface inventory](./PUBLIC_SURFACE.md)と照合する
 - [ ] READMEと各コンポーネント例をコピーして動作確認する
-- [ ] `examples/verification.html`のJSON記録を対象環境ごとに保存する（Firefox／NarratorとiPhone Safariを保存済み。Pixel 6aは基本動作報告のみ）
+- [ ] `examples/verification.html`のJSON記録を対象環境ごとに保存する（Firefox／Narrator、iPhone Safari、Pixel 6a／Chrome 150を保存済み。Pixel 6aの自動検証は未実行）
 - [x] 対応ブラウザー基準の日付を更新する（2026-08-01基準）
 - [x] 移行ガイド、CHANGELOG、Security Policyを更新する
 - [x] パッケージ名候補、repository、bugs、homepageを設定する（`html-js-base`／GitHub repository）
